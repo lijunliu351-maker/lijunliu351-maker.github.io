@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RUIFENG LASER — Fiber Laser Cutting, Obstacle Clearing, Cleaning, Welding &amp; Marking Machines</title>
+  <meta name="description" content="Shandong Ruifeng Laser Technology Co., Ltd. manufactures RF series fiber laser cutting machines (1000W–12000W), LOR series laser obstacle clearers (500W–2000W), and industrial laser cleaning, welding and marking systems. Factory-direct quotation worldwide.">
+  <meta name="theme-color" content="#0b0e13">
+  <link rel="canonical" href="https://ruifeng-laser.example.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RUIFENG LASER — Industrial Laser Systems, Factory Direct">
+  <meta property="og:description" content="RF series fiber laser cutters and LOR series laser obstacle clearers, engineered and built by Shandong Ruifeng Laser Technology Co., Ltd.">
+  <meta property="og:image" content="assets/hero-industrial.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Manufacturer",
+    "name": "Shandong Ruifeng Laser Technology Co., Ltd.",
+    "alternateName": "RUIFENG LASER",
+    "url": "https://ruifeng-laser.example.com/",
+    "address": { "@type": "PostalAddress", "streetAddress": "Chunjiu East Road", "addressLocality": "Qufu", "addressRegion": "Shandong", "addressCountry": "CN" },
+    "email": "741083759@qq.com",
+    "telephone": "+86-133-9537-3949",
+    "description": "Manufacturer of RF series fiber laser cutting machines, LOR series laser obstacle clearers, and industrial laser cleaning, welding and marking systems."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b0e13;
+      --panel: #121720;
+      --panel-2: #171d28;
+      --line: #262e3b;
+      --line-soft: #1d2430;
+      --text: #f2f5f9;
+      --muted: #96a1b2;
+      --blue: #2e9bff;
+      --blue-dim: rgba(46, 155, 255, .12);
+      --orange: #ff6b35;
+      --display: 'Space Grotesk', 'Inter', -apple-system, sans-serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --ease: cubic-bezier(.22, .61, .36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 0; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+    .container { width: min(1320px, calc(100% - 64px)); margin: 0 auto; }
+    h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; letter-spacing: -.02em; margin: 0; line-height: 1.12; }
+    h1 { font-size: clamp(42px, 5.4vw, 76px); }
+    h2 { font-size: clamp(32px, 3.6vw, 50px); }
+    h3 { font-size: 22px; }
+    .eyebrow { font: 600 11px/1 var(--display); letter-spacing: .18em; text-transform: uppercase; color: var(--blue); margin: 0 0 16px; display: flex; align-items: center; gap: 10px; }
+    .eyebrow::before { content: ''; width: 22px; height: 1px; background: var(--blue); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 50px; padding: 0 26px; font: 600 12px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; border: 1px solid transparent; transition: .25s var(--ease); white-space: nowrap; }
+    .btn-primary { background: var(--blue); color: #06101c; }
+    .btn-primary:hover { background: #57b4ff; transform: translateY(-2px); }
+    .btn-outline { border-color: #465365; color: var(--text); }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-dim); }
+    .btn-orange { background: var(--orange); color: #140a05; }
+    .btn-orange:hover { background: #ff8559; transform: translateY(-2px); }
+    .btn-sm { height: 38px; padding: 0 16px; font-size: 11px; }
+
+    /* Utility bar */
+    .utility { background: #07090d; border-bottom: 1px solid var(--line-soft); font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+    .utility-inner { display: flex; justify-content: space-between; align-items: center; height: 34px; gap: 20px; }
+    .utility span { display: inline-flex; align-items: center; gap: 8px; }
+    .utility .dot { width: 5px; height: 5px; border-radius: 50%; background: #38d39f; }
+
+    /* Header */
+    .header { position: sticky; top: 0; z-index: 40; background: rgba(11,14,19,.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .header-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 30px; height: 30px; border: 1px solid var(--blue); position: relative; display: grid; place-items: center; }
+    .brand-mark::before { content: ''; width: 2px; height: 18px; background: var(--blue); transform: rotate(45deg); box-shadow: 0 0 10px var(--blue); }
+    .brand-mark::after { content: ''; position: absolute; width: 8px; height: 8px; border: 1px solid var(--orange); transform: rotate(45deg); }
+    .brand-name { font: 700 22px/1 var(--display); letter-spacing: .14em; }
+    .brand-name small { display: block; font: 500 9px/1 var(--sans); letter-spacing: .24em; color: var(--muted); margin-top: 5px; }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a { font-size: 12px; font-weight: 500; letter-spacing: .06em; color: #c8d1de; transition: color .2s; }
+    .nav-links a:hover { color: var(--blue); }
+    .header-tools { display: flex; align-items: center; gap: 14px; }
+    .wa-icon { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; letter-spacing: .06em; color: #38d39f; }
+    .wa-icon svg { width: 17px; height: 17px; fill: currentColor; }
+    .menu-toggle { display: none; }
+
+    /* Mobile nav */
+    .mobile-nav { position: fixed; inset: 0; z-index: 60; background: var(--bg); padding: 100px 28px 40px; display: flex; flex-direction: column; gap: 22px; transform: translateX(100%); transition: transform .35s var(--ease); }
+    .mobile-nav.open { transform: translateX(0); }
+    .mobile-nav a { font: 600 28px/1 var(--display); }
+    .mobile-nav .close { position: absolute; top: 22px; right: 24px; }
+
+    /* Hero */
+    .hero { position: relative; min-height: min(740px, 84vh); display: flex; align-items: center; overflow: hidden; border-bottom: 1px solid var(--line); }
+    .hero-media { position: absolute; inset: 0; }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: .48; }
+    .hero-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0b0e13 0%, rgba(11,14,19,.92) 36%, rgba(11,14,19,.35) 72%, rgba(11,14,19,.15) 100%), linear-gradient(0deg, #0b0e13 0%, transparent 30%); }
+    .hero-content { position: relative; z-index: 2; padding: 90px 0 110px; max-width: 730px; }
+    .hero-content .sub { color: #b9c3d1; font-weight: 300; font-size: 16px; max-width: 570px; margin: 24px 0 34px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-metrics { position: absolute; right: 0; bottom: 56px; z-index: 2; display: flex; gap: 0; border: 1px solid var(--line); background: rgba(18,23,32,.86); backdrop-filter: blur(10px); }
+    .hero-metrics div { padding: 20px 28px; border-right: 1px solid var(--line); }
+    .hero-metrics div:last-child { border-right: 0; }
+    .hero-metrics strong { display: block; font: 700 28px/1 var(--display); color: var(--text); }
+    .hero-metrics span { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+    /* Cert strip */
+    .certs { border-bottom: 1px solid var(--line); background: var(--panel); }
+    .cert-grid { display: grid; grid-template-columns: repeat(6, 1fr); }
+    .cert-item { padding: 20px 16px; text-align: center; border-right: 1px solid var(--line-soft); font: 600 12px/1.3 var(--display); letter-spacing: .1em; color: #cbd4e1; }
+    .cert-item:last-child { border-right: 0; }
+    .cert-item small { display: block; font: 400 10px/1 var(--sans); letter-spacing: .06em; color: var(--muted); margin-top: 6px; text-transform: none; }
+
+    /* Sections */
+    .section { padding: 108px 0; }
+    .section-alt { background: var(--panel); border-block: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 36px; margin-bottom: 48px; }
+    .section-head p.desc { max-width: 460px; color: var(--muted); font-weight: 300; margin: 0; font-size: 14px; }
+    .section-num { font: 600 11px/1 var(--display); letter-spacing: .15em; color: var(--muted); margin-bottom: 14px; }
+
+    /* Filter tabs */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .filter-btn { padding: 9px 16px; border: 1px solid var(--line); font: 500 11px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); transition: .2s; }
+    .filter-btn:hover { border-color: var(--blue); color: var(--text); }
+    .filter-btn.active { background: var(--blue); border-color: var(--blue); color: #06101c; font-weight: 700; }
+
+    /* Product grid */
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .product-card { background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column; transition: border-color .3s, transform .3s var(--ease); }
+    .product-card:hover { border-color: #3b6b9c; transform: translateY(-3px); }
+    .product-card[hidden] { display: none; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line-soft); font: 600 10px/1 var(--display); letter-spacing: .14em; color: var(--muted); }
+    .card-top .tag { color: var(--blue); }
+    .card-media { aspect-ratio: 1 / 1; background: #0d1118; overflow: hidden; position: relative; }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+    .product-card:hover .card-media img { transform: scale(1.04); }
+    .card-body { padding: 22px 20px 20px; flex: 1; display: flex; flex-direction: column; }
+    .card-body h3 { font-size: 21px; margin-bottom: 8px; }
+    .card-body > p { color: var(--muted); font-size: 13px; font-weight: 300; margin: 0 0 20px; }
+    .spec-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; padding: 14px 0; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); margin-top: auto; }
+    .spec-mini div span { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .spec-mini div strong { font: 500 12px/1.4 var(--display); color: var(--text); }
+    .card-actions { display: flex; gap: 8px; margin-top: 18px; }
+    .card-actions .btn { flex: 1; }
+    .oem-card { background: linear-gradient(145deg, #132236, #0f1520); border: 1px solid #2a4a6e; padding: 34px 30px; display: flex; flex-direction: column; justify-content: center; }
+    .oem-card h3 { font-size: 30px; margin: 14px 0 12px; }
+    .oem-card p { color: var(--muted); font-size: 13px; font-weight: 300; margin: 0 0 26px; }
+    .oem-card ul { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 9px; font-size: 12px; color: #cbd4e1; }
+    .oem-card li::before { content: '→'; color: var(--blue); margin-right: 10px; }
+
+    /* Solutions */
+    .solutions-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    .solution-card { border: 1px solid var(--line); background: var(--bg); padding: 26px 22px; transition: border-color .25s; }
+    .solution-card:hover { border-color: var(--blue); }
+    .solution-card .idx { font: 700 11px/1 var(--display); color: var(--blue); letter-spacing: .12em; }
+    .solution-card h3 { font-size: 17px; margin: 18px 0 10px; }
+    .solution-card p { font-size: 12px; color: var(--muted); font-weight: 300; margin: 0 0 16px; }
+    .solution-card a { font: 600 10px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
+
+    /* Why us */
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .why-visual { position: relative; aspect-ratio: 4 / 3.4; overflow: hidden; border: 1px solid var(--line); }
+    .why-visual img { width: 100%; height: 100%; object-fit: cover; }
+    .why-visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(11,14,19,.8)); }
+    .why-badge { position: absolute; left: 20px; bottom: 20px; z-index: 2; border: 1px solid var(--blue); background: rgba(11,14,19,.9); padding: 12px 18px; font: 600 11px/1 var(--display); letter-spacing: .1em; }
+    .why-list { display: grid; gap: 22px; margin: 32px 0; }
+    .why-item { display: flex; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--line-soft); }
+    .why-item .num { font: 700 13px/1 var(--display); color: var(--blue); min-width: 30px; padding-top: 3px; }
+    .why-item h4 { font-size: 16px; margin-bottom: 5px; }
+    .why-item p { font-size: 13px; color: var(--muted); font-weight: 300; margin: 0; }
+    .why-stats { display: flex; gap: 36px; padding-top: 8px; }
+    .why-stats strong { display: block; font: 700 32px/1 var(--display); }
+    .why-stats span { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+    /* Comparison table */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); }
+    table { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 13px; }
+    thead th { background: var(--panel-2); text-align: left; padding: 16px 18px; font: 600 11px/1.3 var(--display); letter-spacing: .1em; text-transform: uppercase; color: #cbd4e1; border-bottom: 1px solid var(--line); }
+    tbody td { padding: 16px 18px; border-bottom: 1px solid var(--line-soft); color: #c3ccd9; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover td { background: rgba(46,155,255,.04); }
+    tbody td:first-child { font-weight: 600; color: var(--text); }
+
+    /* FAQ */
+    .faq-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 72px; }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; text-align: left; font: 500 15px/1.4 var(--display); }
+    .faq-q .plus { color: var(--blue); font-size: 22px; font-weight: 300; transition: transform .28s var(--ease); }
+    .faq-item.open .plus { transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .32s var(--ease); }
+    .faq-a p { margin: 0 0 22px; color: var(--muted); font-size: 14px; font-weight: 300; }
+
+    /* RFQ */
+    .rfq-wrap { display: grid; grid-template-columns: .85fr 1.15fr; gap: 72px; align-items: start; }
+    .rfq-info h2 { margin-bottom: 18px; }
+    .rfq-info > p { color: var(--muted); font-weight: 300; margin: 0 0 30px; }
+    .rfq-contacts { display: grid; gap: 14px; border-top: 1px solid var(--line); padding-top: 26px; }
+    .rfq-contacts div span { display: block; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .rfq-contacts div strong { font: 500 14px/1.6 var(--display); }
+    .rfq-form { background: var(--panel); border: 1px solid var(--line); padding: 34px; }
+    .rfq-form h3 { font-size: 20px; margin-bottom: 6px; }
+    .rfq-form > p { font-size: 12px; color: var(--muted); margin: 0 0 24px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font: 500 11px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: #b9c3d1; }
+    .field label i { color: var(--orange); font-style: normal; }
+    .field input, .field select, .field textarea {
+      width: 100%; background: var(--bg); border: 1px solid var(--line); padding: 12px 14px;
+      font-size: 13px; color: var(--text); outline: none; transition: border-color .2s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blue); }
+    .field textarea { min-height: 96px; resize: vertical; }
+    .rfq-form .btn { width: 100%; margin-top: 20px; }
+    .form-note { font-size: 11px; color: var(--muted); margin: 14px 0 0; text-align: center; }
+
+    /* Footer */
+    .footer { background: #07090d; border-top: 1px solid var(--line); padding: 68px 0 28px; }
+    .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 44px; padding-bottom: 48px; }
+    .footer-brand p { color: var(--muted); font-size: 12px; font-weight: 300; max-width: 280px; margin: 16px 0 20px; }
+    .cert-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cert-badges span { font: 600 10px/1 var(--display); padding: 6px 9px; border: 1px solid var(--line); color: var(--muted); }
+    .footer-col h4 { font: 600 11px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 18px; }
+    .footer-col a, .footer-col span { display: block; font-size: 12px; color: var(--muted); font-weight: 300; margin-bottom: 10px; }
+    .footer-col a:hover { color: var(--blue); }
+    .footer-bottom { border-top: 1px solid var(--line); padding-top: 22px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
+
+    /* Spec modal */
+    .overlay { position: fixed; inset: 0; background: rgba(4,6,10,.76); z-index: 70; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .overlay.show { opacity: 1; pointer-events: auto; }
+    .modal {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -46%) scale(.97); z-index: 80;
+      width: min(880px, calc(100vw - 32px)); max-height: 88vh; overflow-y: auto;
+      background: var(--panel); border: 1px solid #33455c; opacity: 0; pointer-events: none;
+      transition: opacity .3s var(--ease), transform .3s var(--ease);
+    }
+    .modal.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+    .modal-head { padding: 20px 26px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+    .modal-head span { font: 600 11px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+    .modal-body { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; padding: 28px; }
+    .modal-body img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border: 1px solid var(--line); }
+    .modal-details h3 { font-size: 28px; margin-bottom: 10px; }
+    .modal-details > p { color: var(--muted); font-size: 13px; font-weight: 300; margin: 0 0 20px; }
+    .spec-table { width: 100%; min-width: 0; margin-bottom: 22px; }
+    .spec-table tr td { padding: 9px 0; border-bottom: 1px solid var(--line-soft); font-size: 12px; }
+    .spec-table tr td:first-child { color: var(--muted); width: 42%; font-weight: 400; }
+    .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed; right: 24px; bottom: 24px; z-index: 50; height: 48px; padding: 0 18px;
+      background: #25d366; color: #052a14; display: inline-flex; align-items: center; gap: 9px;
+      font: 700 12px/1 var(--display); letter-spacing: .06em; box-shadow: 0 10px 30px rgba(0,0,0,.4);
+      transition: transform .25s var(--ease);
+    }
+    .wa-float:hover { transform: translateY(-3px); }
+    .wa-float svg { width: 20px; height: 20px; fill: currentColor; }
+    .toast { position: fixed; bottom: 26px; left: 50%; transform: translate(-50%, 16px); z-index: 100; background: var(--blue); color: #06101c; padding: 13px 22px; font: 600 12px/1 var(--display); opacity: 0; pointer-events: none; transition: .3s var(--ease); white-space: nowrap; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 1120px) {
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .solutions-grid { grid-template-columns: repeat(3, 1fr); }
+      .cert-grid { grid-template-columns: repeat(3, 1fr); }
+      .cert-item:nth-child(3) { border-right: 0; }
+      .cert-item:nth-child(-n+3) { border-bottom: 1px solid var(--line-soft); }
+      .why-grid, .faq-wrap, .rfq-wrap { gap: 44px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 820px) {
+      .container { width: calc(100% - 40px); }
+      .nav-links, .wa-icon { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .header-inner { height: 66px; }
+      .utility-inner span:last-child { display: none; }
+      .hero { min-height: 620px; }
+      .hero-content { padding: 70px 0 120px; }
+      .hero-metrics { right: 20px; bottom: 20px; }
+      .hero-metrics div { padding: 14px 16px; }
+      .hero-metrics strong { font-size: 21px; }
+      .section { padding: 74px 0; }
+      .section-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .why-grid, .faq-wrap, .rfq-wrap { grid-template-columns: 1fr; }
+      .modal-body { grid-template-columns: 1fr; }
+      .solutions-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .product-grid, .solutions-grid, .cert-grid, .form-grid { grid-template-columns: 1fr; }
+      .cert-item { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+      .hero-metrics { position: static; margin-top: 30px; width: fit-content; }
+      .rfq-form { padding: 24px 20px; }
+      .why-stats { gap: 22px; }
+      .wa-float span { display: none; }
+      .wa-float { padding: 0 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Utility bar -->
+  <div class="utility">
+    <div class="container utility-inner">
+      <span><i class="dot"></i> Shandong Ruifeng Laser Technology Co., Ltd. · Qufu, China</span>
+      <span>Factory Direct &nbsp;|&nbsp; Pre &amp; Final Acceptance &nbsp;|&nbsp; Operator Training Included</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" style="color:var(--text)">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">RUIFENG<small>LASER SYSTEMS</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#products">Products</a>
+        <a href="#solutions">Applications</a>
+        <a href="#factory">Factory</a>
+        <a href="#specs">Specifications</a>
+        <a href="#faq">Support</a>
+      </nav>
+      <div class="header-tools">
+        <a class="wa-icon" href="https://wa.me/8613395373949" target="_blank" rel="noopener" aria-label="WhatsApp sales">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.1.2-.6.8-.7.9-.1.1-.3.1-.5 0-.2-.1-.9-.3-1.7-1.1-.6-.6-1-1.3-1.1-1.5-.1-.2 0-.3.1-.4l.4-.5c.1-.1.1-.3.2-.4 0-.1 0-.3-.1-.4l-.8-1.9c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.1 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z"/></svg>
+          WhatsApp
+        </a>
+        <a href="#rfq" class="btn btn-primary btn-sm">Get a Quote</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <button class="close" id="menuClose" aria-label="Close menu" style="color:var(--text);font-size:26px;">✕</button>
+    <a href="#products">Products</a><a href="#solutions">Applications</a>
+    <a href="#factory">Factory</a><a href="#specs">Specifications</a>
+    <a href="#faq">Support</a><a href="#rfq">Get a Quote</a>
+  </div>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-media">
+        <img src="assets/hero-industrial.webp" alt="Shandong Ruifeng Laser fiber laser cutting machine in production workshop" fetchpriority="high">
+      </div>
+      <div class="container hero-content">
+        <p class="eyebrow">Shandong Ruifeng Laser Technology Co., Ltd.</p>
+        <h1>Precision Laser Systems<br>Built for Real-World Demand.</h1>
+        <p class="sub">RF series fiber laser cutting machines, LOR series laser obstacle clearers, plus laser cleaning, welding and marking systems — engineered and supplied factory-direct for distributors and industrial users worldwide.</p>
+        <div class="hero-actions">
+          <a href="#rfq" class="btn btn-primary">Request a Quote</a>
+          <a href="#products" class="btn btn-outline">Explore Machines</a>
+        </div>
+        <div class="hero-metrics">
+          <div><strong>5</strong><span>Product Lines</span></div>
+          <div><strong>1–12 kW</strong><span>Fiber Cutting</span></div>
+          <div><strong>350 m</strong><span>Clearing Range</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="certs" aria-label="Certifications and capabilities">
+      <div class="container cert-grid">
+        <div class="cert-item">RECI / MAX<small>Fiber Laser Sources</small></div>
+        <div class="cert-item">RAYTOOLS<small>Auto-Focus Cutting Head</small></div>
+        <div class="cert-item">HIWIN P-GRADE<small>Precision Linear Guides</small></div>
+        <div class="cert-item">FRIENDESS X3<small>Flight-Cutting System</small></div>
+        <div class="cert-item">PRE &amp; FINAL<small>Machine Acceptance</small></div>
+        <div class="cert-item">ISO 9001<small>Quality Management System</small></div>
+      </div>
+    </section>
+
+    <!-- 产品矩阵 -->
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-num">01 / PRODUCT MATRIX</p>
+            <h2>Five laser lines. One engineering standard.</h2>
+          </div>
+          <p class="desc">Select a machine category to view full specifications, or send us your material and throughput requirements for a tailored configuration.</p>
+        </div>
+
+        <div class="filters" id="productFilters">
+          <button class="filter-btn active" data-filter="all">All Machines</button>
+          <button class="filter-btn" data-filter="clearing">Obstacle Clearing</button>
+          <button class="filter-btn" data-filter="cutting">Cutting</button>
+          <button class="filter-btn" data-filter="cleaning">Cleaning</button>
+          <button class="filter-btn" data-filter="welding">Welding</button>
+          <button class="filter-btn" data-filter="marking">Marking</button>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- 01 激光清障仪 · LOR 系列（真实资料） -->
+          <article class="product-card" data-category="clearing" data-id="obstacle">
+            <div class="card-top"><span>LOR500 / LOR1000 / LOR1500 / LOR2000</span><span class="tag">UTILITIES</span></div>
+            <div class="card-media"><img src="assets/machine-obstacle.webp" alt="LOR series laser obstacle clearer with precision gimbal for power line maintenance" loading="lazy"></div>
+            <div class="card-body">
+              <h3>LOR Laser Obstacle Clearer</h3>
+              <p>Non-contact removal of tree branches, plastic bags, kites, bird nests and banners from energized power lines and railway corridors — no shutdown required.</p>
+              <div class="spec-mini">
+                <div><span>Laser Power</span><strong>500W – 2000W CW</strong></div>
+                <div><span>Max Range</span><strong>300 – 350 m</strong></div>
+                <div><span>Targeting</span><strong>5–40× Zoom + 1080P</strong></div>
+                <div><span>Protection</span><strong>IP65 · ≤35 kg Portable</strong></div>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-outline btn-sm" data-specs="obstacle">View Specs</button>
+                <button class="btn btn-primary btn-sm" data-quote="Laser Obstacle Clearer">Get Quote</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 激光切割机 · RF-T 系列（真实资料） -->
+          <article class="product-card" data-category="cutting" data-id="cutting">
+            <div class="card-top"><span>RF-3015T / RF-4020T / RF-6020T</span><span class="tag">FABRICATION</span></div>
+            <div class="card-media"><img src="assets/machine-cutting.webp" alt="Ruifeng RF series T-type fiber laser cutting machine" loading="lazy"></div>
+            <div class="card-body">
+              <h3>RF-T Fiber Laser Cutter</h3>
+              <p>T-type single-mode fiber laser cutting machine for 0.5–35 mm metal sheets and Ø20–150 mm tubes, with Raytools auto-focus head and heat-treated bed.</p>
+              <div class="spec-mini">
+                <div><span>Laser Power</span><strong>1000W – 12000W</strong></div>
+                <div><span>Working Area</span><strong>3000×1500 / 4000×2000 / 6000×2000 mm</strong></div>
+                <div><span>Rapid Speed</span><strong>140 m/min · 0.8G</strong></div>
+                <div><span>Positioning</span><strong>0.03 mm/m · ±0.03 mm</strong></div>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-outline btn-sm" data-specs="cutting">View Specs</button>
+                <button class="btn btn-primary btn-sm" data-quote="Fiber Laser Cutting Machine">Get Quote</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 激光清洗机 · LCG 系列（真实资料） -->
+          <article class="product-card" data-category="cleaning" data-id="cleaning">
+            <div class="card-top"><span>LCG-300 / LCG-500 / LCG-1000</span><span class="tag">MAINTENANCE</span></div>
+            <div class="card-media"><img src="assets/machine-cleaning.webp" alt="Ruifeng LCG handheld pulsed laser cleaning machine" loading="lazy"></div>
+            <div class="card-body">
+              <h3>LCG Pulsed Laser Cleaner</h3>
+              <p>Non-contact, chemical-free removal of rust, paint, oil, coatings, plating and oxide layers — with an all-in-one cabinet, 8 cleaning modes and 150×150 mm cleaning width.</p>
+              <div class="spec-mini">
+                <div><span>Laser Power</span><strong>300W / 500W / 1000W</strong></div>
+                <div><span>Wavelength</span><strong>1064 nm · 1–1000 kHz</strong></div>
+                <div><span>Cleaning Width</span><strong>Up to 150 × 150 mm</strong></div>
+                <div><span>Power Supply</span><strong>AC 100–240V 50/60Hz</strong></div>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-outline btn-sm" data-specs="cleaning">View Specs</button>
+                <button class="btn btn-primary btn-sm" data-quote="LCG Pulsed Laser Cleaner">Get Quote</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 激光焊接机 · RF-W 系列（真实资料） -->
+          <article class="product-card" data-category="welding" data-id="welding">
+            <div class="card-top"><span>RF-W1000 / W1500 / W2000 / W3000</span><span class="tag">JOINING</span></div>
+            <div class="card-media"><img src="assets/machine-welding.webp" alt="Ruifeng RF-W handheld fiber laser welding machine with automatic wire feeder" loading="lazy"></div>
+            <div class="card-body">
+              <h3>RF-W Handheld Laser Welder</h3>
+              <p>Handheld fiber laser welding with automatic wire feeder, 3-in-1 welding / cutting / cleaning gun and minimal heat distortion for 0.4–7 mm sheet metal.</p>
+              <div class="spec-mini">
+                <div><span>Laser Power</span><strong>1000W / 1500W / 2000W / 3000W</strong></div>
+                <div><span>Wavelength</span><strong>1070 – 1090 nm</strong></div>
+                <div><span>Wire Feed</span><strong>Auto Feeder · 0.8 – 2.0 mm</strong></div>
+                <div><span>Power Supply</span><strong>220V / 380V</strong></div>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-outline btn-sm" data-specs="welding">View Specs</button>
+                <button class="btn btn-primary btn-sm" data-quote="RF-W Handheld Laser Welder">Get Quote</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05 激光打标机 · 便携激光喷码控制系统（真实手册） -->
+          <article class="product-card" data-category="marking" data-id="marking">
+            <div class="card-top"><span>PORTABLE LASER CODING SYSTEM</span><span class="tag">TRACEABILITY</span></div>
+            <div class="card-media"><img src="assets/machine-marking.webp" alt="Portable laser coding and marking system engraving an aluminum nameplate" loading="lazy"></div>
+            <div class="card-body">
+              <h3>Portable Laser Coding System</h3>
+              <p>Versatile laser coding control system compatible with fiber, CO₂ and end-pumped lasers — mark text, graphics, barcodes and 2D codes with red-light preview and production-line communication.</p>
+              <div class="spec-mini">
+                <div><span>Laser Support</span><strong>Fiber / CO₂ / End-Pumped</strong></div>
+                <div><span>Power Control</span><strong>0–100% Software PWM</strong></div>
+                <div><span>Mark Content</span><strong>Text / Barcode / 2D Code</strong></div>
+                <div><span>Communication</span><strong>Serial + Ethernet</strong></div>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-outline btn-sm" data-specs="marking">View Specs</button>
+                <button class="btn btn-primary btn-sm" data-quote="Portable Laser Coding System">Get Quote</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- OEM Card -->
+          <div class="oem-card" data-category="all">
+            <p class="eyebrow">CUSTOM ENGINEERING</p>
+            <h3>Need a custom configuration?</h3>
+            <p>We build to specification for distributors, system integrators and industrial plants — from single units to container-scale orders.</p>
+            <ul>
+              <li>Custom laser power, optics &amp; working area</li>
+              <li>Private labeling &amp; UI localization</li>
+              <li>Pre-shipment &amp; final acceptance support</li>
+              <li>On-site installation &amp; operator training</li>
+            </ul>
+            <a href="#rfq" class="btn btn-orange" data-quote="Custom Laser Solution">Talk to an Engineer</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Applications -->
+    <section class="section section-alt" id="solutions">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-num">02 / APPLICATIONS</p>
+            <h2>Where RUIFENG works</h2>
+          </div>
+          <p class="desc">From live-grid maintenance to high-volume production lines, our systems are engineered around the operating environment.</p>
+        </div>
+        <div class="solutions-grid">
+          <div class="solution-card"><div class="idx">01</div><h3>Power Grid &amp; Rail</h3><p>Non-contact clearing of vegetation and foreign objects on energized lines without shutdown.</p><a href="#rfq" data-quote="Laser Obstacle Clearer">Inquire →</a></div>
+          <div class="solution-card"><div class="idx">02</div><h3>Sheet Metal Fabrication</h3><p>Sharp, burr-free cutting of steel, aluminum and alloy plates for machinery and enclosures.</p><a href="#rfq" data-quote="Fiber Laser Cutting Machine">Inquire →</a></div>
+          <div class="solution-card"><div class="idx">03</div><h3>Surface Restoration</h3><p>Chemical-free rust, paint, oil and coating removal for aerospace, rail, shipbuilding and molds.</p><a href="#rfq" data-quote="LCG Pulsed Laser Cleaner">Inquire →</a></div>
+          <div class="solution-card"><div class="idx">04</div><h3>Kitchenware &amp; Metalwork</h3><p>Low-distortion welding of stainless, galvanized and aluminum sheet for cabinets, railings and enclosures.</p><a href="#rfq" data-quote="RF-W Handheld Laser Welder">Inquire →</a></div>
+          <div class="solution-card"><div class="idx">05</div><h3>Coding &amp; Traceability</h3><p>Permanent serials, barcodes and 2D codes with external production data via serial or Ethernet.</p><a href="#rfq" data-quote="Portable Laser Coding System">Inquire →</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Factory / Why us -->
+    <section class="section" id="factory">
+      <div class="container why-grid">
+        <div class="why-visual">
+          <img src="assets/factory-floor.webp" alt="Shandong Ruifeng Laser production workshop with RF series fiber laser cutting machines" loading="lazy">
+          <div class="why-badge">SHANDONG RUIFENG LASER · QUFU, CHINA</div>
+        </div>
+        <div>
+          <p class="eyebrow">03 / WHY RUIFENG</p>
+          <h2>Engineered, tested, and supported for the long run.</h2>
+          <div class="why-list">
+            <div class="why-item"><span class="num">01</span><div><h4>Heat-treated machine bed for long-term stability</h4><p>600°C high-temperature stress relief, 12 m gantry milling and 24 h furnace cooling keep the RF-T bed dimensionally stable.</p></div></div>
+            <div class="why-item"><span class="num">02</span><div><h4>Proven global component brands</h4><p>RECI / MAX fiber sources, Raytools auto-focus heads, Friendess X3 control, VEICHI servos, HIWIN P-grade guides and Hanli chillers.</p></div></div>
+            <div class="why-item"><span class="num">03</span><div><h4>Pre-shipment &amp; on-site acceptance</h4><p>Buyers inspect sample cuts and performance reports before dispatch, followed by final acceptance after installation at your plant.</p></div></div>
+            <div class="why-item"><span class="num">04</span><div><h4>Operator training &amp; technical service</h4><p>Training for 2–4 operators on independent operation and maintenance, plus phone/video diagnostics and on-site service when needed.</p></div></div>
+          </div>
+          <div class="why-stats">
+            <div><strong>0.5–35 mm</strong><span>Sheet Cutting</span></div>
+            <div><strong>0.03 mm/m</strong><span>Positioning</span></div>
+            <div><strong>IP65</strong><span>LOR Protection</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison table -->
+    <section class="section section-alt" id="specs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-num">04 / QUICK COMPARISON</p>
+            <h2>Model lineup at a glance</h2>
+          </div>
+          <p class="desc">Standard configurations listed below. Custom power, working areas and automation are available on request.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Product Line</th><th>Series</th><th>Power Range</th><th>Primary Process</th><th>Cooling</th><th>Typical Industries</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>LOR Laser Obstacle Clearer</td><td>LOR500 – LOR2000</td><td>500W – 2000W CW</td><td>Non-contact obstacle removal, 300–350 m</td><td>Air / Water Cooled</td><td>Power utilities, railways</td></tr>
+              <tr><td>RF-T Fiber Laser Cutter</td><td>RF-3015T / 4020T / 6020T</td><td>1000W – 12000W</td><td>0.5–35 mm sheet &amp; Ø20–150 mm tube</td><td>Industrial Chiller</td><td>Fabrication, machinery, automotive</td></tr>
+              <tr><td>LCG Pulsed Laser Cleaner</td><td>LCG300 / LCG500 / LCG1000</td><td>300W / 500W / 1000W</td><td>Rust, paint, oil, coating &amp; oxide removal</td><td>Integrated Water Cooling</td><td>Aerospace, rail, shipbuilding, molds</td></tr>
+              <tr><td>RF-W Handheld Laser Welder</td><td>RF-W1000 – W3000</td><td>1000W – 3000W</td><td>0.4–7 mm sheet metal welding</td><td>Built-in Chiller</td><td>Kitchenware, sheet metal, doors &amp; windows</td></tr>
+              <tr><td>Portable Laser Coding System</td><td>Coding Control Platform</td><td>0–100% software controlled</td><td>Text / graphics / barcode / 2D code</td><td>Depends on laser source</td><td>Traceability, packaging, production lines</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:11px;color:var(--muted);margin:12px 0 0;">All specifications are subject to the final configuration confirmed in your quotation.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div>
+          <p class="eyebrow">05 / TECHNICAL SUPPORT</p>
+          <h2>Frequently asked questions</h2>
+          <p style="color:var(--muted);font-weight:300;margin-top:18px;">Need an engineer's answer? Email <strong style="color:var(--text);font-weight:500;">741083759@qq.com</strong> or use the RFQ form below.</p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-q">How do I choose the right LOR obstacle clearer power?<span class="plus">+</span></button><div class="faq-a"><p>LOR500 is suited to routine objects such as plastic bags and kite strings; LOR1000–LOR1500 are general-purpose for tree branches and thick plastic sheeting; LOR2000 handles heavy branches and advertising banners. Effective working distance is 300–350 m.</p></div></div>
+          <div class="faq-item"><button class="faq-q">What site conditions are required for the RF-T laser cutter?<span class="plus">+</span></button><div class="faq-a"><p>380V / 50Hz supply with capacity ≥50 kVA, stable grounding resistance below 3Ω, oxygen and nitrogen at 99.99% purity, ambient temperature 5–30°C and humidity below 70%. A non-settling foundation is required.</p></div></div>
+          <div class="faq-item"><button class="faq-q">How does machine acceptance and operator training work?<span class="plus">+</span></button><div class="faq-a"><p>Before shipment, buyers may attend pre-acceptance to witness sample cutting and review the performance test report and certificate. After on-site installation, final acceptance is signed. We train 2–4 operators to operate and maintain the machine independently.</p></div></div>
+          <div class="faq-item"><button class="faq-q">What after-sales support is provided?<span class="plus">+</span></button><div class="faq-a"><p>We set up a user file for every machine. For faults, our technicians guide diagnosis and repair by phone and video; if the issue cannot be resolved remotely, an engineer is arranged for on-site maintenance.</p></div></div>
+          <div class="faq-item"><button class="faq-q">What safety features does the LOR laser obstacle clearer have?<span class="plus">+</span></button><div class="faq-a"><p>The LOR series is a Class 4 laser system with over-temperature and over-current protection, anti-interference design, misfire locking and an emergency stop. It is operated via wireless remote (≥500 m) or remote control, with reference to DL/T 1990 and GB 7247.1.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RFQ -->
+    <section class="section section-alt" id="rfq">
+      <div class="container rfq-wrap">
+        <div class="rfq-info">
+          <p class="eyebrow">06 / REQUEST A QUOTATION</p>
+          <h2>Tell us your application.<br>We'll size the right machine.</h2>
+          <p>Send material, thickness, throughput or working environment — our engineers reply with a configuration and FOB / CIF quotation within 24 hours.</p>
+          <div class="rfq-contacts">
+            <div><span>Sales Email</span><strong>741083759@qq.com</strong></div>
+            <div><span>WhatsApp / Phone</span><strong>+86 133 9537 3949</strong></div>
+            <div><span>Response Time</span><strong>Within 24 hours (Mon–Sat)</strong></div>
+          </div>
+        </div>
+        <form class="rfq-form" id="rfqForm" name="rfq">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
+          <h3>Get a Factory Quotation</h3>
+          <p>All fields marked * are required. Your information is used only to prepare your quotation.</p>
+          <div class="form-grid">
+            <div class="field"><label for="rfqName">Full Name <i>*</i></label><input id="rfqName" required placeholder="Your name"></div>
+            <div class="field"><label for="rfqCompany">Company</label><input id="rfqCompany" placeholder="Company name"></div>
+            <div class="field"><label for="rfqEmail">Business Email <i>*</i></label><input id="rfqEmail" type="email" required placeholder="name@company.com"></div>
+            <div class="field"><label for="rfqPhone">WhatsApp / Phone</label><input id="rfqPhone" placeholder="+1 555 000 0000"></div>
+            <div class="field"><label for="rfqCountry">Country <i>*</i></label><input id="rfqCountry" required placeholder="Destination country"></div>
+            <div class="field"><label for="rfqMachine">Interested Machine <i>*</i></label>
+              <select id="rfqMachine" required>
+                <option value="">Select a product line</option>
+                <option>Laser Obstacle Clearer</option>
+                <option>Fiber Laser Cutting Machine</option>
+                <option>LCG Pulsed Laser Cleaner</option>
+                <option>RF-W Handheld Laser Welder</option>
+                <option>Portable Laser Coding System</option>
+                <option>Custom Laser Solution</option>
+              </select>
+            </div>
+            <div class="field full"><label for="rfqMessage">Application Details</label><textarea id="rfqMessage" placeholder="Material type & thickness, required power, throughput, target market, or any special requirements..."></textarea></div>
+          </div>
+          <button type="submit" class="btn btn-orange" id="rfqSubmit">Send RFQ Inquiry</button>
+          <p class="form-note" id="rfqNote">Inquiries are delivered directly to our sales inbox. We reply within 24 hours.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">RUIFENG<small>LASER SYSTEMS</small></span></a>
+          <p>Shandong Ruifeng Laser Technology Co., Ltd. — manufacturer of RF series fiber laser cutting machines, LOR series laser obstacle clearers and industrial laser processing systems.</p>
+          <div class="cert-badges"><span>ISO 9001</span><span>RECI / MAX</span><span>RAYTOOLS</span><span>HIWIN</span><span>FRIENDESS</span><span>DL/T 1990</span></div>
+        </div>
+        <div class="footer-col"><h4>Products</h4><a href="#products">Laser Obstacle Clearer</a><a href="#products">Fiber Laser Cutter</a><a href="#products">Laser Cleaner</a><a href="#products">Laser Welder</a><a href="#products">Laser Coding System</a></div>
+        <div class="footer-col"><h4>Support</h4><a href="#faq">Installation &amp; Training</a><a href="#faq">Warranty Policy</a><a href="#faq">Spare Parts</a><a href="#faq">Technical Downloads</a><a href="#rfq">Contact Engineering</a></div>
+        <div class="footer-col"><h4>Contact</h4><span>741083759@qq.com</span><span>Tel / WhatsApp: +86 133 9537 3949</span><span>Tel: +86 537 4436890</span><span>Chunjiu East Road, Qufu, Shandong, China</span></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 RUIFENG Laser Systems. All rights reserved.</span><span>Privacy Policy · Terms of Use · Laser Safety Notice</span></div>
+    </div>
+  </footer>
+
+  <!-- Spec Modal -->
+  <div class="overlay" id="overlay"></div>
+  <div class="modal" id="specModal" role="dialog" aria-modal="true" aria-label="Machine specifications">
+    <div class="modal-head"><span id="modalSeries">TECHNICAL SPECIFICATIONS</span><button id="modalClose" aria-label="Close" style="font-size:22px;color:var(--muted)">✕</button></div>
+    <div class="modal-body">
+      <img id="modalImage" src="" alt="">
+      <div class="modal-details">
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <table class="spec-table"><tbody id="modalSpecs"></tbody></table>
+        <div class="modal-actions">
+          <button class="btn btn-orange btn-sm" id="modalQuote">Request a Quote</button>
+          <button class="btn btn-outline btn-sm" id="modalCatalog">Download Datasheet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a class="wa-float" href="https://wa.me/8613395373949" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.1.2-.6.8-.7.9-.1.1-.3.1-.5 0-.2-.1-.9-.3-1.7-1.1-.6-.6-1-1.3-1.1-1.5-.1-.2 0-.3.1-.4l.4-.5c.1-.1.1-.3.2-.4 0-.1 0-.3-.1-.4l-.8-1.9c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.1 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z"/></svg>
+    <span>WhatsApp Us</span>
+  </a>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ============================================================
+       SITE CONFIG — 替换品牌、邮箱、WhatsApp、电话时只改这里
+       产品卡片正文与参数直接改 #productGrid 中对应卡片
+       详细规格表在 PRODUCT_SPECS 中配置
+       ============================================================ */
+    const SITE_CONFIG = {
+      brand: 'RUIFENG',
+      email: '741083759@qq.com',
+      whatsapp: '8613395373949',
+      phone: '+86 133 9537 3949',
+      /* RFQ 收信通道：由 server.js 通过 SMTP 直发邮件并可选转发 CRM Webhook */
+      rfqEndpoint: ''
+    };
+
+    const PRODUCT_SPECS = {
+      obstacle: {
+        series: 'LOR SERIES · LASER OBSTACLE CLEARER',
+        title: 'LOR Laser Obstacle Clearer',
+        desc: 'Built for live-line maintenance, the LOR series removes tree branches, plastic bags, kite strings, bird nests and advertising banners from transmission and railway catenary lines from up to 350 m away — no power shutdown, no climbing.',
+        image: 'assets/machine-obstacle.webp',
+        specs: [
+          ['Available Models', 'LOR500 / LOR1000 / LOR1500 / LOR2000'],
+          ['Laser Type', 'Continuous wave fiber laser, 1064 / 1070 / 1080 nm'],
+          ['Output Power', '500W – 2000W continuously adjustable'],
+          ['Beam Quality / Spot', 'M² ≤ 1.2 – 1.5; spot ≤ 12 – 20 mm @ 300 m'],
+          ['Working Distance', 'Max 300 – 350 m; focusing 1 – 300 m dynamic'],
+          ['Aiming System', '5–40× electronic zoom, coaxial green/red pointer ≥20mW, 1080P HD camera with live feedback'],
+          ['Gimbal', '0–360° pan / 15° to +90° tilt'],
+          ['Cooling', 'Air-cooled (portable) / water-cooled (high power)'],
+          ['Runtime / Weight', '60–90 min per battery; ≤35 kg (portable model)'],
+          ['Protection', 'IP65 dust & waterproof'],
+          ['Control', 'Wireless remote ≥500 m + remote control'],
+          ['Safety', 'Class 4; over-temp, over-current, anti-interference, misfire lock, emergency stop'],
+          ['Standards Reference', 'DL/T 1990, GB 7247.1'],
+          ['Model Guide', '500W: plastic bags & kite strings | 1000–1500W: branches & thick plastic | 2000W: heavy branches & banners']
+        ]
+      },
+      cutting: {
+        series: 'RF-T SERIES · T-TYPE FIBER LASER CUTTING MACHINE',
+        title: 'RF-T Fiber Laser Cutter',
+        desc: 'Manufactured by Shandong Ruifeng Laser Technology Co., Ltd. The RF-T series cuts 0.5–35 mm metal sheets and Ø20–150 mm tubes with a 600°C heat-treated bed, dual-drive aluminum gantry and intelligent flight-cutting control.',
+        image: 'assets/machine-cutting.webp',
+        specs: [
+          ['Available Models', 'RF-3015T (3×1.5 m) / RF-4020T (4×2 m) / RF-6020T (6×2 m)'],
+          ['Laser Source', 'Single-mode fiber laser (RECI / MAX), 1000W – 12000W'],
+          ['Cutting Capacity', '0.5 – 35 mm sheet; tube Ø20–Ø150 mm × 3000 mm'],
+          ['Rapid Speed / Acceleration', '140 m/min / 0.8G'],
+          ['Positioning Accuracy', '0.03 mm/m; repeatability ±0.03 mm'],
+          ['Bed Construction', '600°C heat treatment, 12 m gantry milling, 24 h furnace cooling'],
+          ['Key Components', 'Raytools auto-focus head, Friendess X3 system, VEICHI servos, HIWIN P-grade guides, Hanli chiller'],
+          ['Power Supply', '380V 50Hz; total machine power <13 – 120 kVA'],
+          ['Machine Weight', '5,500 kg (reference configuration)'],
+          ['Available Configurations', 'Flatbed / dual-exchange / fully enclosed / tube-plate combo / tube cutter / 3D laser cutter'],
+          ['Site Requirements', '≥50 kVA supply, O₂ / N₂ 99.99%, 5–30°C, humidity <70%'],
+          ['After-Sales', 'Pre-shipment & on-site acceptance, 2–4 operator training, phone/video & on-site service']
+        ]
+      },
+      cleaning: {
+        series: 'LCG SERIES · HANDHELD PULSED LASER CLEANING MACHINE',
+        title: 'LCG Pulsed Laser Cleaner',
+        desc: 'An all-in-one pulsed laser cleaning system that removes rust, resin, paint, oil, coatings, plating, oxide layers and post-weld residues without chemicals or abrasion. Non-contact, no thermal damage to the substrate, and suitable for handholding or robotic integration.',
+        image: 'assets/machine-cleaning.webp',
+        specs: [
+          ['Available Models', 'LCG300 / LCG500 / LCG1000'],
+          ['Working Mode / Wavelength', 'Pulsed; 1064 nm'],
+          ['Laser Power', '300W / 500W / 1000W; adjustable 10–100%'],
+          ['Frequency / Pulse Energy', '1–1000 kHz; max single-pulse energy 15 mJ / 50 mJ / 50 mJ'],
+          ['Cleaning Head', '1.3 kg / 1.6 kg; 10 m fiber cable'],
+          ['Cleaning Width', 'Up to 150 × 150 mm (multiple field lenses available)'],
+          ['Control System', '8 cleaning modes, 10 safety alarms, 15 languages, 9 savable process recipes, IO / Modbus communication, custom logo & UI'],
+          ['Lens Protection', 'Wind-tunnel porous annular air-knife design; gas pressure 0.5–0.8 MPa'],
+          ['Cooling', 'Integrated water cooling, 25–28°C; purified / deionized water or clean antifreeze'],
+          ['Total Power / Supply', '2 kW / 3 kW / 7 kW; AC 100–240V, 50/60Hz (selected by destination)'],
+          ['Machine Size / Weight', '700 × 500 × 850 mm; 125 / 130 / 180 kg net'],
+          ['Operating Environment', '0–40°C, humidity ≤80%, clean, dust-free, condensation-free, vibration-free'],
+          ['Cleanable Materials', 'Steel, aluminum, magnesium, copper, wood, stone, electronics, composites, plastics, glass, rubber'],
+          ['Applications', 'Aerospace, rail transit, automotive, machine tools, shipbuilding, electronics, food processing, molds & stainless / aluminum products'],
+          ['Quality & Safety', 'ISO 9001 quality system; Class 4 laser — 1064 nm protective eyewear required']
+        ]
+      },
+      welding: {
+        series: 'RF-W SERIES · HANDHELD FIBER LASER WELDING MACHINE',
+        title: 'RF-W Handheld Laser Welder',
+        desc: 'The RF-W series delivers clean, consistent welds with a small heat-affected zone and minimal deformation. Equipped with a 3-in-1 handheld gun (welding / cutting / rust removal), automatic wire feeder and built-in chiller, it handles complex seams across stainless steel, galvanized sheet, iron, copper and aluminum.',
+        image: 'assets/machine-welding.webp',
+        specs: [
+          ['Available Models', 'RF-W1000 / RF-W1500 / RF-W2000 / RF-W3000'],
+          ['Laser Source', 'Fiber laser, wavelength 1070–1090 nm, modulation 1–5000 Hz'],
+          ['Power Stability / Beam', '±2%; fiber core 50 µm; BPP (M²) 1.5; 10 m fiber cable'],
+          ['Power Consumption', 'Laser 3.5 / 5 / 6.5 / 10 kW; chiller 1.7 / 1.7 / 2.5 / 3 kW'],
+          ['Total Machine Power', '6.0 / 7.0 / 9.0 / 11 kW'],
+          ['Electrical Supply', '220V (1000W / 1500W); 380V (2000W / 3000W)'],
+          ['Machine Size / Weight', '115×65×100 cm; 230 / 230 / 270 / 290 kg (±20 kg); export crate 1220×720×1320 mm'],
+          ['Handheld Gun', '0.7–0.95 kg; 12 m cable; scan speed 2–6000 mm/s; spot width 0–5 mm; up to 10 bar'],
+          ['Gun Modes', 'Arc / dot / pulse or 6 oscillated modes; welding, cutting and cleaning 3-in-1; 14 languages'],
+          ['Wire Feeder', 'Digital stepping feeder, 530×200×450 mm, ~3 m feed tube; wire Ø0.8–1.6 mm (Ø2.0 mm on 2000–3000W)'],
+          ['Weldable Thickness', '0.4 – 7.0 mm stainless steel, galvanized sheet, iron, copper, aluminum'],
+          ['Shielding Gas', 'Argon (Ar), Nitrogen (N₂) or CO₂ depending on material'],
+          ['Key Components', 'Dongguan Quanguan / Wuhan Hanli chiller, Ruiling D105 3-in-1 gun, Mean Well power supply, Chint leakage breaker'],
+          ['Installation Conditions', '5–38°C, humidity 30–85% non-condensing, dust/oil/corrosive-free, isolated voltage stabilizer & good grounding'],
+          ['Warranty & Service', 'Laser source 2 years, whole machine 1 year, lifetime maintenance (consumables excluded); 24h service response'],
+          ['Standards Reference', 'GB 7247-87, GB 10320-88']
+        ]
+      },
+      marking: {
+        series: 'PORTABLE LASER CODING CONTROL SYSTEM',
+        title: 'Portable Laser Coding System',
+        desc: 'A portable laser coding control platform with an intuitive touch interface for permanent marking and online coding. Compatible with fiber, CO₂ and end-pumped lasers, with flexible content editing, red-light preview and external data communication.',
+        image: 'assets/machine-marking.webp',
+        specs: [
+          ['Laser Compatibility', 'All mainstream fiber, CO₂ and end-pumped lasers'],
+          ['Laser Parameter Control', 'Software-adjustable current, pulse frequency, duty cycle; output power 0–100%'],
+          ['Motion Parameters', 'Marking speed (mm/s), jump speed (mm/s), jump delay, pulse frequency (kHz)'],
+          ['Galvanometer Setup', 'X/Y axis reference & range, scale calibration, galvo correction, red-light alignment'],
+          ['Markable Content', 'Text, geometric graphics, vector/bitmap images, barcodes, 2D codes, external data elements'],
+          ['Fill Modes', 'Unidirectional / bidirectional / optimized bidirectional / bow-style fill, adjustable angle'],
+          ['CO₂ Optimization', 'First-pulse suppression with start power, power increment, pulse width & frequency'],
+          ['Data Communication', 'Serial port (short strings) and Ethernet / network port for external production data'],
+          ['Workflow Features', 'User login, document create/copy/delete/import/export, marking verification, screen saver'],
+          ['Production Mode', 'Portable coding and production-line / conveyor operation'],
+          ['Note', 'Final laser power, marking area and speed depend on the selected laser source and galvo configuration']
+        ]
+      }
+    };
+
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
+    let currentSpecKey = null;
+
+    function toast(msg) {
+      const t = $('#toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function closeAll() {
+      $('#overlay').classList.remove('show');
+      $('#specModal').classList.remove('open');
+      $('#mobileNav').classList.remove('open');
+    }
+
+    /* Category filter */
+    $$('#productFilters .filter-btn').forEach(btn => btn.addEventListener('click', () => {
+      $$('#productFilters .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      $$('#productGrid > *').forEach(card => {
+        card.hidden = (f !== 'all' && card.dataset.category !== f);
+      });
+    }));
+
+    /* Spec modal */
+    function openSpecs(key) {
+      const p = PRODUCT_SPECS[key];
+      if (!p) return;
+      currentSpecKey = key;
+      closeAll();
+      $('#modalSeries').textContent = p.series;
+      $('#modalTitle').textContent = p.title;
+      $('#modalDesc').textContent = p.desc;
+      $('#modalImage').src = p.image;
+      $('#modalImage').alt = p.title;
+      $('#modalSpecs').innerHTML = p.specs.map(([k, v]) => `<tr><td>${k}</td><td><strong>${v}</strong></td></tr>`).join('');
+      $('#overlay').classList.add('show');
+      $('#specModal').classList.add('open');
+    }
+    $$('[data-specs]').forEach(b => b.addEventListener('click', () => openSpecs(b.dataset.specs)));
+    $('#modalClose').addEventListener('click', closeAll);
+    $('#overlay').addEventListener('click', closeAll);
+    $('#modalCatalog').addEventListener('click', () => toast('Demo: attach your PDF datasheet download link here'));
+    $('#modalQuote').addEventListener('click', () => {
+      const p = PRODUCT_SPECS[currentSpecKey];
+      closeAll();
+      gotoQuote(p ? p.title : '');
+    });
+
+    /* Quote prefill & scroll */
+    function gotoQuote(machine) {
+      if (machine) $('#rfqMachine').value = machine;
+      closeAll();
+      $('#rfq').scrollIntoView({ behavior: 'smooth' });
+      if (machine) toast('Selected: ' + machine);
+    }
+    $$('[data-quote]').forEach(el => el.addEventListener('click', (e) => {
+      e.preventDefault();
+      gotoQuote(el.dataset.quote);
+    }));
+
+    /* Menu */
+    $('#menuToggle').addEventListener('click', () => { closeAll(); $('#mobileNav').classList.add('open'); });
+    $('#menuClose').addEventListener('click', closeAll);
+    $$('#mobileNav a').forEach(a => a.addEventListener('click', closeAll));
+
+    /* FAQ accordion */
+    $$('.faq-q').forEach(q => q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const isOpen = item.classList.contains('open');
+      $$('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-q').setAttribute('aria-expanded', 'false'); });
+      if (!isOpen) { item.classList.add('open'); q.setAttribute('aria-expanded', 'true'); }
+    }));
+
+    /* RFQ form — live lead delivery to sales inbox / CRM webhook */
+    $('#rfqForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      if (form._honey.value) return; // honeypot: ignore bots
+
+      const btn = $('#rfqSubmit');
+      const note = $('#rfqNote');
+      const data = {
+        Name: form.rfqName.value.trim(),
+        Company: form.rfqCompany.value.trim() || '-',
+        Business_Email: form.rfqEmail.value.trim(),
+        WhatsApp_or_Phone: form.rfqPhone.value.trim() || '-',
+        Country: form.rfqCountry.value.trim(),
+        Interested_Machine: form.rfqMachine.value,
+        Application_Details: form.rfqMessage.value.trim() || '-',
+        Source_URL: location.href,
+        Submitted_At: new Date().toISOString()
+      };
+      const payload = Object.assign({ _honey: form._honey.value }, data);
+
+      btn.disabled = true;
+      btn.textContent = 'Sending Inquiry...';
+      note.textContent = 'Submitting your request to our engineering team...';
+      try {
+        if (!SITE_CONFIG.rfqEndpoint) throw new Error('static site');
+        const res = await fetch(SITE_CONFIG.rfqEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok || body.ok === false) {
+          if (res.status === 503) {
+            const fallback = body.fallbackEmail || SITE_CONFIG.email;
+            const mailSubject = encodeURIComponent('RFQ | ' + data.Interested_Machine + ' | ' + data.Name);
+            const mailBody = encodeURIComponent(Object.entries(data).map(([k, v]) => k + ': ' + v).join('\n'));
+            note.innerHTML = 'Please send your inquiry to <a href="mailto:' + fallback + '?subject=' + mailSubject + '&body=' + mailBody + '" style="color:var(--blue);text-decoration:underline">' + fallback + '</a> or WhatsApp ' + SITE_CONFIG.phone + '.';
+            toast('Email delivery is being configured — please use the direct link below.');
+            return;
+          }
+          throw new Error(body.error || 'HTTP ' + res.status);
+        }
+        toast('RFQ sent — our engineers will reply within 24 hours.');
+        note.textContent = 'Inquiry received. For urgent requests, WhatsApp us at ' + SITE_CONFIG.phone + '.';
+        form.reset();
+      } catch (err) {
+        const mailSubject = encodeURIComponent('RFQ | ' + data.Interested_Machine + ' | ' + data.Name);
+        const mailBody = encodeURIComponent(Object.entries(data).map(([k, v]) => k + ': ' + v).join('\n'));
+        note.innerHTML = 'Direct delivery is temporarily unavailable. Please email <a href="mailto:' + SITE_CONFIG.email + '?subject=' + mailSubject + '&body=' + mailBody + '" style="color:var(--blue);text-decoration:underline">' + SITE_CONFIG.email + '</a> or WhatsApp ' + SITE_CONFIG.phone + '.';
+        toast('Could not send automatically — please use the email link below.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send RFQ Inquiry';
+      }
+    });
+  </script>
+</body>
+</html>
