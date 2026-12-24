@@ -205,6 +205,9 @@
     .rfq-contacts { display: grid; gap: 14px; border-top: 1px solid var(--line); padding-top: 26px; }
     .rfq-contacts div span { display: block; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
     .rfq-contacts div strong { font: 500 14px/1.6 var(--display); }
+    .rfq-contacts .wx-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .copy-id { background: transparent; border: 1px solid var(--line); color: var(--blue); font: 500 10px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px; cursor: pointer; transition: border-color .2s, background .2s; }
+    .copy-id:hover { border-color: var(--blue); background: rgba(56,157,255,.08); }
     .rfq-form { background: var(--panel); border: 1px solid var(--line); padding: 34px; }
     .rfq-form h3 { font-size: 20px; margin-bottom: 6px; }
     .rfq-form > p { font-size: 12px; color: var(--muted); margin: 0 0 24px; }
@@ -598,7 +601,7 @@
         <div>
           <p class="eyebrow">05 / TECHNICAL SUPPORT</p>
           <h2>Frequently asked questions</h2>
-          <p style="color:var(--muted);font-weight:300;margin-top:18px;">Need an engineer's answer? Email <strong style="color:var(--text);font-weight:500;">741083759@qq.com</strong> or use the RFQ form below.</p>
+          <p style="color:var(--muted);font-weight:300;margin-top:18px;">Need an engineer's answer? Email <strong style="color:var(--text);font-weight:500;">741083759@qq.com</strong>, add WeChat <strong style="color:var(--text);font-weight:500;">RF13395373949</strong> or WhatsApp <strong style="color:var(--text);font-weight:500;">lijunliu351</strong>, or use the RFQ form below.</p>
         </div>
         <div class="faq-list">
           <div class="faq-item"><button class="faq-q">How do I choose the right LOR obstacle clearer power?<span class="plus">+</span></button><div class="faq-a"><p>LOR500 is suited to routine objects such as plastic bags and kite strings; LOR1000–LOR1500 are general-purpose for tree branches and thick plastic sheeting; LOR2000 handles heavy branches and advertising banners. Effective working distance is 300–350 m.</p></div></div>
@@ -620,6 +623,8 @@
           <div class="rfq-contacts">
             <div><span>Sales Email</span><strong>741083759@qq.com</strong></div>
             <div><span>WhatsApp / Phone</span><strong>+86 133 9537 3949</strong></div>
+            <div><span>WeChat</span><div class="wx-row"><strong>RF13395373949</strong><button type="button" class="copy-id" data-copy="RF13395373949">Copy ID</button></div></div>
+            <div><span>WhatsApp ID</span><div class="wx-row"><strong>lijunliu351</strong><button type="button" class="copy-id" data-copy="lijunliu351">Copy ID</button></div></div>
             <div><span>Response Time</span><strong>Within 24 hours (Mon–Sat)</strong></div>
           </div>
         </div>
@@ -664,7 +669,7 @@
         </div>
         <div class="footer-col"><h4>Products</h4><a href="#products">Laser Obstacle Clearer</a><a href="#products">Fiber Laser Cutter</a><a href="#products">Laser Cleaner</a><a href="#products">Laser Welder</a><a href="#products">Laser Coding System</a></div>
         <div class="footer-col"><h4>Support</h4><a href="#faq">Installation &amp; Training</a><a href="#faq">Warranty Policy</a><a href="#faq">Spare Parts</a><a href="#faq">Technical Downloads</a><a href="#rfq">Contact Engineering</a></div>
-        <div class="footer-col"><h4>Contact</h4><span>741083759@qq.com</span><span>Tel / WhatsApp: +86 133 9537 3949</span><span>Tel: +86 537 4436890</span><span>Chunjiu East Road, Qufu, Shandong, China</span></div>
+        <div class="footer-col"><h4>Contact</h4><span>741083759@qq.com</span><span>Tel / WhatsApp: +86 133 9537 3949</span><span>Tel: +86 537 4436890</span><span>WeChat: RF13395373949</span><span>WhatsApp ID: lijunliu351</span><span>Chunjiu East Road, Qufu, Shandong, China</span></div>
       </div>
       <div class="footer-bottom"><span>© 2026 RUIFENG Laser Systems. All rights reserved.</span><span>Privacy Policy · Terms of Use · Laser Safety Notice</span></div>
     </div>
@@ -706,6 +711,8 @@
       email: '741083759@qq.com',
       whatsapp: '8613395373949',
       phone: '+86 133 9537 3949',
+      wechat: 'RF13395373949',
+      whatsappId: 'lijunliu351',
       /* RFQ 收信通道：由 server.js 通过 SMTP 直发邮件并可选转发 CRM Webhook */
       rfqEndpoint: ''
     };
@@ -899,6 +906,20 @@
       if (!isOpen) { item.classList.add('open'); q.setAttribute('aria-expanded', 'true'); }
     }));
 
+    /* Copy contact IDs */
+    document.querySelectorAll('.copy-id').forEach(btn => btn.addEventListener('click', async () => {
+      const id = btn.dataset.copy;
+      try {
+        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(id);
+        else {
+          const ta = document.createElement('textarea');
+          ta.value = id; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+        }
+        toast('Copied: ' + id);
+      } catch { toast('Contact ID: ' + id); }
+    }));
+
     /* RFQ form — live lead delivery to sales inbox / CRM webhook */
     $('#rfqForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -936,7 +957,7 @@
             const fallback = body.fallbackEmail || SITE_CONFIG.email;
             const mailSubject = encodeURIComponent('RFQ | ' + data.Interested_Machine + ' | ' + data.Name);
             const mailBody = encodeURIComponent(Object.entries(data).map(([k, v]) => k + ': ' + v).join('\n'));
-            note.innerHTML = 'Please send your inquiry to <a href="mailto:' + fallback + '?subject=' + mailSubject + '&body=' + mailBody + '" style="color:var(--blue);text-decoration:underline">' + fallback + '</a> or WhatsApp ' + SITE_CONFIG.phone + '.';
+            note.innerHTML = 'Please send your inquiry to <a href="mailto:' + fallback + '?subject=' + mailSubject + '&body=' + mailBody + '" style="color:var(--blue);text-decoration:underline">' + fallback + '</a> or WhatsApp ' + SITE_CONFIG.phone + ' (WhatsApp: ' + SITE_CONFIG.whatsappId + ', WeChat: ' + SITE_CONFIG.wechat + ').';
             toast('Email delivery is being configured — please use the direct link below.');
             return;
           }
@@ -948,7 +969,7 @@
       } catch (err) {
         const mailSubject = encodeURIComponent('RFQ | ' + data.Interested_Machine + ' | ' + data.Name);
         const mailBody = encodeURIComponent(Object.entries(data).map(([k, v]) => k + ': ' + v).join('\n'));
-        note.innerHTML = 'Direct delivery is temporarily unavailable. Please email <a href="mailto:' + SITE_CONFIG.email + '?subject=' + mailSubject + '&body=' + mailBody + '" style="color:var(--blue);text-decoration:underline">' + SITE_CONFIG.email + '</a> or WhatsApp ' + SITE_CONFIG.phone + '.';
+        note.innerHTML = 'Direct delivery is temporarily unavailable. Please email <a href="mailto:' + SITE_CONFIG.email + '?subject=' + mailSubject + '&body=' + mailBody + '" style="color:var(--blue);text-decoration:underline">' + SITE_CONFIG.email + '</a> or WhatsApp ' + SITE_CONFIG.phone + ' (WhatsApp: ' + SITE_CONFIG.whatsappId + ', WeChat: ' + SITE_CONFIG.wechat + ').';
         toast('Could not send automatically — please use the email link below.');
       } finally {
         btn.disabled = false;
