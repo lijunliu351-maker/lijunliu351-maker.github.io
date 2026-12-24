@@ -304,6 +304,26 @@
       .wa-float span { display: none; }
       .wa-float { padding: 0 15px; }
     }
+
+    /* Language switcher */
+    .lang-switch { display: inline-flex; border: 1px solid var(--line); height: 34px; align-items: stretch; }
+    .lang-btn { padding: 0 10px; font: 600 11px/1 var(--display); letter-spacing: .06em; color: var(--muted); transition: .2s; }
+    .lang-btn + .lang-btn { border-left: 1px solid var(--line); }
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active { background: var(--blue); color: #06101c; }
+    body.lang-zh { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', var(--sans); line-height: 1.75; }
+    body.lang-zh h1, body.lang-zh h2, body.lang-zh h3, body.lang-zh h4 { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', var(--display); letter-spacing: 0; }
+    body.lang-zh .eyebrow, body.lang-zh .btn, body.lang-zh .filter-btn, body.lang-zh .section-num,
+    body.lang-zh .card-top, body.lang-zh .spec-mini div span, body.lang-zh .field label,
+    body.lang-zh .footer-col h4, body.lang-zh .modal-head span, body.lang-zh .cert-item,
+    body.lang-zh .hero-metrics span, body.lang-zh .why-badge, body.lang-zh .why-stats span,
+    body.lang-zh .copy-id, body.lang-zh .utility, body.lang-zh .solution-card a,
+    body.lang-zh .wa-float, body.lang-zh .lang-btn { letter-spacing: .04em; text-transform: none; }
+    body.lang-zh h1 { font-size: clamp(36px, 4.6vw, 62px); line-height: 1.22; }
+    body.lang-zh h2 { line-height: 1.25; }
+    body.lang-zh .why-badge { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    body.lang-zh .card-body h3 { font-size: 20px; }
+    body.lang-zh .toast { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
   </style>
 </head>
 <body>
@@ -311,8 +331,8 @@
   <!-- Utility bar -->
   <div class="utility">
     <div class="container utility-inner">
-      <span><i class="dot"></i> Shandong Ruifeng Laser Technology Co., Ltd. · Qufu, China</span>
-      <span>Factory Direct &nbsp;|&nbsp; Pre &amp; Final Acceptance &nbsp;|&nbsp; Operator Training Included</span>
+      <span data-i18n="util.company"><i class="dot"></i> Shandong Ruifeng Laser Technology Co., Ltd. · Qufu, China</span>
+      <span data-i18n="util.promise">Factory Direct &nbsp;|&nbsp; Pre &amp; Final Acceptance &nbsp;|&nbsp; Operator Training Included</span>
     </div>
   </div>
 
@@ -327,27 +347,31 @@
         <span class="brand-name">RUIFENG<small>LASER SYSTEMS</small></span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#products">Products</a>
-        <a href="#solutions">Applications</a>
-        <a href="#factory">Factory</a>
-        <a href="#specs">Specifications</a>
-        <a href="#faq">Support</a>
+        <a href="#products" data-i18n="nav.products">Products</a>
+        <a href="#solutions" data-i18n="nav.solutions">Applications</a>
+        <a href="#factory" data-i18n="nav.factory">Factory</a>
+        <a href="#specs" data-i18n="nav.specs">Specifications</a>
+        <a href="#faq" data-i18n="nav.faq">Support</a>
       </nav>
       <div class="header-tools">
+        <div class="lang-switch" role="group" aria-label="Language / 语言">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh">中文</button>
+        </div>
         <a class="wa-icon" href="https://wa.me/8613395373949" target="_blank" rel="noopener" aria-label="WhatsApp sales">
           <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.1.2-.6.8-.7.9-.1.1-.3.1-.5 0-.2-.1-.9-.3-1.7-1.1-.6-.6-1-1.3-1.1-1.5-.1-.2 0-.3.1-.4l.4-.5c.1-.1.1-.3.2-.4 0-.1 0-.3-.1-.4l-.8-1.9c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.1 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z"/></svg>
           WhatsApp
         </a>
-        <a href="#rfq" class="btn btn-primary btn-sm">Get a Quote</a>
+        <a href="#rfq" class="btn btn-primary btn-sm" data-i18n="nav.quote">Get a Quote</a>
       </div>
     </div>
   </header>
 
   <div class="mobile-nav" id="mobileNav" aria-hidden="true">
     <button class="close" id="menuClose" aria-label="Close menu" style="color:var(--text);font-size:26px;">✕</button>
-    <a href="#products">Products</a><a href="#solutions">Applications</a>
-    <a href="#factory">Factory</a><a href="#specs">Specifications</a>
-    <a href="#faq">Support</a><a href="#rfq">Get a Quote</a>
+    <a href="#products" data-i18n="nav.products">Products</a><a href="#solutions" data-i18n="nav.solutions">Applications</a>
+    <a href="#factory" data-i18n="nav.factory">Factory</a><a href="#specs" data-i18n="nav.specs">Specifications</a>
+    <a href="#faq" data-i18n="nav.faq">Support</a><a href="#rfq" data-i18n="nav.quote">Get a Quote</a>
   </div>
 
   <main id="top">
@@ -357,17 +381,17 @@
         <img src="assets/hero-industrial.webp" alt="Shandong Ruifeng Laser fiber laser cutting machine in production workshop" fetchpriority="high">
       </div>
       <div class="container hero-content">
-        <p class="eyebrow">Shandong Ruifeng Laser Technology Co., Ltd.</p>
-        <h1>Precision Laser Systems<br>Built for Real-World Demand.</h1>
-        <p class="sub">RF series fiber laser cutting machines, LOR series laser obstacle clearers, plus laser cleaning, welding and marking systems — engineered and supplied factory-direct for distributors and industrial users worldwide.</p>
+        <p class="eyebrow" data-i18n="hero.eyebrow">Shandong Ruifeng Laser Technology Co., Ltd.</p>
+        <h1 data-i18n-html="hero.h1">Precision Laser Systems<br>Built for Real-World Demand.</h1>
+        <p class="sub" data-i18n="hero.sub">RF series fiber laser cutting machines, LOR series laser obstacle clearers, plus laser cleaning, welding and marking systems — engineered and supplied factory-direct for distributors and industrial users worldwide.</p>
         <div class="hero-actions">
-          <a href="#rfq" class="btn btn-primary">Request a Quote</a>
-          <a href="#products" class="btn btn-outline">Explore Machines</a>
+          <a href="#rfq" class="btn btn-primary" data-i18n="hero.cta1">Request a Quote</a>
+          <a href="#products" class="btn btn-outline" data-i18n="hero.cta2">Explore Machines</a>
         </div>
         <div class="hero-metrics">
-          <div><strong>5</strong><span>Product Lines</span></div>
-          <div><strong>1–12 kW</strong><span>Fiber Cutting</span></div>
-          <div><strong>350 m</strong><span>Clearing Range</span></div>
+          <div><strong>5</strong><span data-i18n="hero.m1">Product Lines</span></div>
+          <div><strong>1–12 kW</strong><span data-i18n="hero.m2">Fiber Cutting</span></div>
+          <div><strong>350 m</strong><span data-i18n="hero.m3">Clearing Range</span></div>
         </div>
       </div>
     </section>
@@ -375,12 +399,12 @@
     <!-- Certifications -->
     <section class="certs" aria-label="Certifications and capabilities">
       <div class="container cert-grid">
-        <div class="cert-item">RECI / MAX<small>Fiber Laser Sources</small></div>
-        <div class="cert-item">RAYTOOLS<small>Auto-Focus Cutting Head</small></div>
-        <div class="cert-item">HIWIN P-GRADE<small>Precision Linear Guides</small></div>
-        <div class="cert-item">FRIENDESS X3<small>Flight-Cutting System</small></div>
-        <div class="cert-item">PRE &amp; FINAL<small>Machine Acceptance</small></div>
-        <div class="cert-item">ISO 9001<small>Quality Management System</small></div>
+        <div class="cert-item" data-i18n="cert.1">RECI / MAX<small>Fiber Laser Sources</small></div>
+        <div class="cert-item" data-i18n="cert.2">RAYTOOLS<small>Auto-Focus Cutting Head</small></div>
+        <div class="cert-item" data-i18n="cert.3">HIWIN P-GRADE<small>Precision Linear Guides</small></div>
+        <div class="cert-item" data-i18n="cert.4">FRIENDESS X3<small>Flight-Cutting System</small></div>
+        <div class="cert-item" data-i18n="cert.5">PRE &amp; FINAL<small>Machine Acceptance</small></div>
+        <div class="cert-item" data-i18n="cert.6">ISO 9001<small>Quality Management System</small></div>
       </div>
     </section>
 
@@ -389,134 +413,134 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-num">01 / PRODUCT MATRIX</p>
-            <h2>Five laser lines. One engineering standard.</h2>
+            <p class="section-num" data-i18n="prod.num">01 / PRODUCT MATRIX</p>
+            <h2 data-i18n="prod.h2">Five laser lines. One engineering standard.</h2>
           </div>
-          <p class="desc">Select a machine category to view full specifications, or send us your material and throughput requirements for a tailored configuration.</p>
+          <p class="desc" data-i18n="prod.desc">Select a machine category to view full specifications, or send us your material and throughput requirements for a tailored configuration.</p>
         </div>
 
         <div class="filters" id="productFilters">
-          <button class="filter-btn active" data-filter="all">All Machines</button>
-          <button class="filter-btn" data-filter="clearing">Obstacle Clearing</button>
-          <button class="filter-btn" data-filter="cutting">Cutting</button>
-          <button class="filter-btn" data-filter="cleaning">Cleaning</button>
-          <button class="filter-btn" data-filter="welding">Welding</button>
-          <button class="filter-btn" data-filter="marking">Marking</button>
+          <button class="filter-btn active" data-filter="all" data-i18n="filter.all">All Machines</button>
+          <button class="filter-btn" data-filter="clearing" data-i18n="filter.clearing">Obstacle Clearing</button>
+          <button class="filter-btn" data-filter="cutting" data-i18n="filter.cutting">Cutting</button>
+          <button class="filter-btn" data-filter="cleaning" data-i18n="filter.cleaning">Cleaning</button>
+          <button class="filter-btn" data-filter="welding" data-i18n="filter.welding">Welding</button>
+          <button class="filter-btn" data-filter="marking" data-i18n="filter.marking">Marking</button>
         </div>
 
         <div class="product-grid" id="productGrid">
           <!-- 01 激光清障仪 · LOR 系列（真实资料） -->
           <article class="product-card" data-category="clearing" data-id="obstacle">
-            <div class="card-top"><span>LOR500 / LOR1000 / LOR1500 / LOR2000</span><span class="tag">UTILITIES</span></div>
+            <div class="card-top"><span>LOR500 / LOR1000 / LOR1500 / LOR2000</span><span class="tag" data-i18n="c1.tag">UTILITIES</span></div>
             <div class="card-media"><img src="assets/machine-obstacle.webp" alt="LOR series laser obstacle clearer with precision gimbal for power line maintenance" loading="lazy"></div>
             <div class="card-body">
-              <h3>LOR Laser Obstacle Clearer</h3>
-              <p>Non-contact removal of tree branches, plastic bags, kites, bird nests and banners from energized power lines and railway corridors — no shutdown required.</p>
+              <h3 data-i18n="c1.title">LOR Laser Obstacle Clearer</h3>
+              <p data-i18n="c1.desc">Non-contact removal of tree branches, plastic bags, kites, bird nests and banners from energized power lines and railway corridors — no shutdown required.</p>
               <div class="spec-mini">
-                <div><span>Laser Power</span><strong>500W – 2000W CW</strong></div>
-                <div><span>Max Range</span><strong>300 – 350 m</strong></div>
-                <div><span>Targeting</span><strong>5–40× Zoom + 1080P</strong></div>
-                <div><span>Protection</span><strong>IP65 · ≤35 kg Portable</strong></div>
+                <div><span data-i18n="spec.laserPower">Laser Power</span><strong>500W – 2000W CW</strong></div>
+                <div><span data-i18n="c1.s2">Max Range</span><strong>300 – 350 m</strong></div>
+                <div><span data-i18n="c1.s3">Targeting</span><strong data-i18n="v.zoom">5–40× Zoom + 1080P</strong></div>
+                <div><span data-i18n="c1.s4">Protection</span><strong data-i18n="v.ip65">IP65 · ≤35 kg Portable</strong></div>
               </div>
               <div class="card-actions">
-                <button class="btn btn-outline btn-sm" data-specs="obstacle">View Specs</button>
-                <button class="btn btn-primary btn-sm" data-quote="Laser Obstacle Clearer">Get Quote</button>
+                <button class="btn btn-outline btn-sm" data-specs="obstacle" data-i18n="btn.viewSpecs">View Specs</button>
+                <button class="btn btn-primary btn-sm" data-quote="Laser Obstacle Clearer" data-i18n="btn.getQuote">Get Quote</button>
               </div>
             </div>
           </article>
 
           <!-- 02 激光切割机 · RF-T 系列（真实资料） -->
           <article class="product-card" data-category="cutting" data-id="cutting">
-            <div class="card-top"><span>RF-3015T / RF-4020T / RF-6020T</span><span class="tag">FABRICATION</span></div>
+            <div class="card-top"><span>RF-3015T / RF-4020T / RF-6020T</span><span class="tag" data-i18n="c2.tag">FABRICATION</span></div>
             <div class="card-media"><img src="assets/machine-cutting.webp" alt="Ruifeng RF series T-type fiber laser cutting machine" loading="lazy"></div>
             <div class="card-body">
-              <h3>RF-T Fiber Laser Cutter</h3>
-              <p>T-type single-mode fiber laser cutting machine for 0.5–35 mm metal sheets and Ø20–150 mm tubes, with Raytools auto-focus head and heat-treated bed.</p>
+              <h3 data-i18n="c2.title">RF-T Fiber Laser Cutter</h3>
+              <p data-i18n="c2.desc">T-type single-mode fiber laser cutting machine for 0.5–35 mm metal sheets and Ø20–150 mm tubes, with Raytools auto-focus head and heat-treated bed.</p>
               <div class="spec-mini">
-                <div><span>Laser Power</span><strong>1000W – 12000W</strong></div>
-                <div><span>Working Area</span><strong>3000×1500 / 4000×2000 / 6000×2000 mm</strong></div>
-                <div><span>Rapid Speed</span><strong>140 m/min · 0.8G</strong></div>
-                <div><span>Positioning</span><strong>0.03 mm/m · ±0.03 mm</strong></div>
+                <div><span data-i18n="spec.laserPower">Laser Power</span><strong>1000W – 12000W</strong></div>
+                <div><span data-i18n="c2.s2">Working Area</span><strong>3000×1500 / 4000×2000 / 6000×2000 mm</strong></div>
+                <div><span data-i18n="c2.s3">Rapid Speed</span><strong>140 m/min · 0.8G</strong></div>
+                <div><span data-i18n="spec.positioning">Positioning</span><strong>0.03 mm/m · ±0.03 mm</strong></div>
               </div>
               <div class="card-actions">
-                <button class="btn btn-outline btn-sm" data-specs="cutting">View Specs</button>
-                <button class="btn btn-primary btn-sm" data-quote="Fiber Laser Cutting Machine">Get Quote</button>
+                <button class="btn btn-outline btn-sm" data-specs="cutting" data-i18n="btn.viewSpecs">View Specs</button>
+                <button class="btn btn-primary btn-sm" data-quote="Fiber Laser Cutting Machine" data-i18n="btn.getQuote">Get Quote</button>
               </div>
             </div>
           </article>
 
           <!-- 03 激光清洗机 · LCG 系列（真实资料） -->
           <article class="product-card" data-category="cleaning" data-id="cleaning">
-            <div class="card-top"><span>LCG-300 / LCG-500 / LCG-1000</span><span class="tag">MAINTENANCE</span></div>
+            <div class="card-top"><span>LCG-300 / LCG-500 / LCG-1000</span><span class="tag" data-i18n="c3.tag">MAINTENANCE</span></div>
             <div class="card-media"><img src="assets/machine-cleaning.webp" alt="Ruifeng LCG handheld pulsed laser cleaning machine" loading="lazy"></div>
             <div class="card-body">
-              <h3>LCG Pulsed Laser Cleaner</h3>
-              <p>Non-contact, chemical-free removal of rust, paint, oil, coatings, plating and oxide layers — with an all-in-one cabinet, 8 cleaning modes and 150×150 mm cleaning width.</p>
+              <h3 data-i18n="c3.title">LCG Pulsed Laser Cleaner</h3>
+              <p data-i18n="c3.desc">Non-contact, chemical-free removal of rust, paint, oil, coatings, plating and oxide layers — with an all-in-one cabinet, 8 cleaning modes and 150×150 mm cleaning width.</p>
               <div class="spec-mini">
-                <div><span>Laser Power</span><strong>300W / 500W / 1000W</strong></div>
-                <div><span>Wavelength</span><strong>1064 nm · 1–1000 kHz</strong></div>
-                <div><span>Cleaning Width</span><strong>Up to 150 × 150 mm</strong></div>
-                <div><span>Power Supply</span><strong>AC 100–240V 50/60Hz</strong></div>
+                <div><span data-i18n="spec.laserPower">Laser Power</span><strong>300W / 500W / 1000W</strong></div>
+                <div><span data-i18n="spec.wavelength">Wavelength</span><strong>1064 nm · 1–1000 kHz</strong></div>
+                <div><span data-i18n="c3.s3">Cleaning Width</span><strong data-i18n="v.cleanw">Up to 150 × 150 mm</strong></div>
+                <div><span data-i18n="spec.powerSupply">Power Supply</span><strong>AC 100–240V 50/60Hz</strong></div>
               </div>
               <div class="card-actions">
-                <button class="btn btn-outline btn-sm" data-specs="cleaning">View Specs</button>
-                <button class="btn btn-primary btn-sm" data-quote="LCG Pulsed Laser Cleaner">Get Quote</button>
+                <button class="btn btn-outline btn-sm" data-specs="cleaning" data-i18n="btn.viewSpecs">View Specs</button>
+                <button class="btn btn-primary btn-sm" data-quote="LCG Pulsed Laser Cleaner" data-i18n="btn.getQuote">Get Quote</button>
               </div>
             </div>
           </article>
 
           <!-- 04 激光焊接机 · RF-W 系列（真实资料） -->
           <article class="product-card" data-category="welding" data-id="welding">
-            <div class="card-top"><span>RF-W1000 / W1500 / W2000 / W3000</span><span class="tag">JOINING</span></div>
+            <div class="card-top"><span>RF-W1000 / W1500 / W2000 / W3000</span><span class="tag" data-i18n="c4.tag">JOINING</span></div>
             <div class="card-media"><img src="assets/machine-welding.webp" alt="Ruifeng RF-W handheld fiber laser welding machine with automatic wire feeder" loading="lazy"></div>
             <div class="card-body">
-              <h3>RF-W Handheld Laser Welder</h3>
-              <p>Handheld fiber laser welding with automatic wire feeder, 3-in-1 welding / cutting / cleaning gun and minimal heat distortion for 0.4–7 mm sheet metal.</p>
+              <h3 data-i18n="c4.title">RF-W Handheld Laser Welder</h3>
+              <p data-i18n="c4.desc">Handheld fiber laser welding with automatic wire feeder, 3-in-1 welding / cutting / cleaning gun and minimal heat distortion for 0.4–7 mm sheet metal.</p>
               <div class="spec-mini">
-                <div><span>Laser Power</span><strong>1000W / 1500W / 2000W / 3000W</strong></div>
-                <div><span>Wavelength</span><strong>1070 – 1090 nm</strong></div>
-                <div><span>Wire Feed</span><strong>Auto Feeder · 0.8 – 2.0 mm</strong></div>
-                <div><span>Power Supply</span><strong>220V / 380V</strong></div>
+                <div><span data-i18n="spec.laserPower">Laser Power</span><strong>1000W / 1500W / 2000W / 3000W</strong></div>
+                <div><span data-i18n="spec.wavelength">Wavelength</span><strong>1070 – 1090 nm</strong></div>
+                <div><span data-i18n="c4.s3">Wire Feed</span><strong data-i18n="v.feeder">Auto Feeder · 0.8 – 2.0 mm</strong></div>
+                <div><span data-i18n="spec.powerSupply">Power Supply</span><strong>220V / 380V</strong></div>
               </div>
               <div class="card-actions">
-                <button class="btn btn-outline btn-sm" data-specs="welding">View Specs</button>
-                <button class="btn btn-primary btn-sm" data-quote="RF-W Handheld Laser Welder">Get Quote</button>
+                <button class="btn btn-outline btn-sm" data-specs="welding" data-i18n="btn.viewSpecs">View Specs</button>
+                <button class="btn btn-primary btn-sm" data-quote="RF-W Handheld Laser Welder" data-i18n="btn.getQuote">Get Quote</button>
               </div>
             </div>
           </article>
 
           <!-- 05 激光打标机 · 便携激光喷码控制系统（真实手册） -->
           <article class="product-card" data-category="marking" data-id="marking">
-            <div class="card-top"><span>PORTABLE LASER CODING SYSTEM</span><span class="tag">TRACEABILITY</span></div>
+            <div class="card-top"><span>PORTABLE LASER CODING SYSTEM</span><span class="tag" data-i18n="c5.tag">TRACEABILITY</span></div>
             <div class="card-media"><img src="assets/machine-marking.webp" alt="Portable laser coding and marking system engraving an aluminum nameplate" loading="lazy"></div>
             <div class="card-body">
-              <h3>Portable Laser Coding System</h3>
-              <p>Versatile laser coding control system compatible with fiber, CO₂ and end-pumped lasers — mark text, graphics, barcodes and 2D codes with red-light preview and production-line communication.</p>
+              <h3 data-i18n="c5.title">Portable Laser Coding System</h3>
+              <p data-i18n="c5.desc">Versatile laser coding control system compatible with fiber, CO₂ and end-pumped lasers — mark text, graphics, barcodes and 2D codes with red-light preview and production-line communication.</p>
               <div class="spec-mini">
-                <div><span>Laser Support</span><strong>Fiber / CO₂ / End-Pumped</strong></div>
-                <div><span>Power Control</span><strong>0–100% Software PWM</strong></div>
-                <div><span>Mark Content</span><strong>Text / Barcode / 2D Code</strong></div>
-                <div><span>Communication</span><strong>Serial + Ethernet</strong></div>
+                <div><span data-i18n="c5.s1">Laser Support</span><strong data-i18n="v.laserSup">Fiber / CO₂ / End-Pumped</strong></div>
+                <div><span data-i18n="c5.s2">Power Control</span><strong data-i18n="v.pwm">0–100% Software PWM</strong></div>
+                <div><span data-i18n="c5.s3">Mark Content</span><strong data-i18n="v.mark">Text / Barcode / 2D Code</strong></div>
+                <div><span data-i18n="c5.s4">Communication</span><strong data-i18n="v.comm">Serial + Ethernet</strong></div>
               </div>
               <div class="card-actions">
-                <button class="btn btn-outline btn-sm" data-specs="marking">View Specs</button>
-                <button class="btn btn-primary btn-sm" data-quote="Portable Laser Coding System">Get Quote</button>
+                <button class="btn btn-outline btn-sm" data-specs="marking" data-i18n="btn.viewSpecs">View Specs</button>
+                <button class="btn btn-primary btn-sm" data-quote="Portable Laser Coding System" data-i18n="btn.getQuote">Get Quote</button>
               </div>
             </div>
           </article>
 
           <!-- OEM Card -->
           <div class="oem-card" data-category="all">
-            <p class="eyebrow">CUSTOM ENGINEERING</p>
-            <h3>Need a custom configuration?</h3>
-            <p>We build to specification for distributors, system integrators and industrial plants — from single units to container-scale orders.</p>
+            <p class="eyebrow" data-i18n="oem.eyebrow">CUSTOM ENGINEERING</p>
+            <h3 data-i18n="oem.h3">Need a custom configuration?</h3>
+            <p data-i18n="oem.p">We build to specification for distributors, system integrators and industrial plants — from single units to container-scale orders.</p>
             <ul>
-              <li>Custom laser power, optics &amp; working area</li>
-              <li>Private labeling &amp; UI localization</li>
-              <li>Pre-shipment &amp; final acceptance support</li>
-              <li>On-site installation &amp; operator training</li>
+              <li data-i18n="oem.li1">Custom laser power, optics &amp; working area</li>
+              <li data-i18n="oem.li2">Private labeling &amp; UI localization</li>
+              <li data-i18n="oem.li3">Pre-shipment &amp; final acceptance support</li>
+              <li data-i18n="oem.li4">On-site installation &amp; operator training</li>
             </ul>
-            <a href="#rfq" class="btn btn-orange" data-quote="Custom Laser Solution">Talk to an Engineer</a>
+            <a href="#rfq" class="btn btn-orange" data-quote="Custom Laser Solution" data-i18n="oem.cta">Talk to an Engineer</a>
           </div>
         </div>
       </div>
@@ -527,17 +551,17 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-num">02 / APPLICATIONS</p>
-            <h2>Where RUIFENG works</h2>
+            <p class="section-num" data-i18n="sol.num">02 / APPLICATIONS</p>
+            <h2 data-i18n="sol.h2">Where RUIFENG works</h2>
           </div>
-          <p class="desc">From live-grid maintenance to high-volume production lines, our systems are engineered around the operating environment.</p>
+          <p class="desc" data-i18n="sol.desc">From live-grid maintenance to high-volume production lines, our systems are engineered around the operating environment.</p>
         </div>
         <div class="solutions-grid">
-          <div class="solution-card"><div class="idx">01</div><h3>Power Grid &amp; Rail</h3><p>Non-contact clearing of vegetation and foreign objects on energized lines without shutdown.</p><a href="#rfq" data-quote="Laser Obstacle Clearer">Inquire →</a></div>
-          <div class="solution-card"><div class="idx">02</div><h3>Sheet Metal Fabrication</h3><p>Sharp, burr-free cutting of steel, aluminum and alloy plates for machinery and enclosures.</p><a href="#rfq" data-quote="Fiber Laser Cutting Machine">Inquire →</a></div>
-          <div class="solution-card"><div class="idx">03</div><h3>Surface Restoration</h3><p>Chemical-free rust, paint, oil and coating removal for aerospace, rail, shipbuilding and molds.</p><a href="#rfq" data-quote="LCG Pulsed Laser Cleaner">Inquire →</a></div>
-          <div class="solution-card"><div class="idx">04</div><h3>Kitchenware &amp; Metalwork</h3><p>Low-distortion welding of stainless, galvanized and aluminum sheet for cabinets, railings and enclosures.</p><a href="#rfq" data-quote="RF-W Handheld Laser Welder">Inquire →</a></div>
-          <div class="solution-card"><div class="idx">05</div><h3>Coding &amp; Traceability</h3><p>Permanent serials, barcodes and 2D codes with external production data via serial or Ethernet.</p><a href="#rfq" data-quote="Portable Laser Coding System">Inquire →</a></div>
+          <div class="solution-card" data-i18n-html="sol.1"><div class="idx">01</div><h3>Power Grid &amp; Rail</h3><p>Non-contact clearing of vegetation and foreign objects on energized lines without shutdown.</p><a href="#rfq" data-quote="Laser Obstacle Clearer">Inquire →</a></div>
+          <div class="solution-card" data-i18n-html="sol.2"><div class="idx">02</div><h3>Sheet Metal Fabrication</h3><p>Sharp, burr-free cutting of steel, aluminum and alloy plates for machinery and enclosures.</p><a href="#rfq" data-quote="Fiber Laser Cutting Machine">Inquire →</a></div>
+          <div class="solution-card" data-i18n-html="sol.3"><div class="idx">03</div><h3>Surface Restoration</h3><p>Chemical-free rust, paint, oil and coating removal for aerospace, rail, shipbuilding and molds.</p><a href="#rfq" data-quote="LCG Pulsed Laser Cleaner">Inquire →</a></div>
+          <div class="solution-card" data-i18n-html="sol.4"><div class="idx">04</div><h3>Kitchenware &amp; Metalwork</h3><p>Low-distortion welding of stainless, galvanized and aluminum sheet for cabinets, railings and enclosures.</p><a href="#rfq" data-quote="RF-W Handheld Laser Welder">Inquire →</a></div>
+          <div class="solution-card" data-i18n-html="sol.5"><div class="idx">05</div><h3>Coding &amp; Traceability</h3><p>Permanent serials, barcodes and 2D codes with external production data via serial or Ethernet.</p><a href="#rfq" data-quote="Portable Laser Coding System">Inquire →</a></div>
         </div>
       </div>
     </section>
@@ -547,21 +571,21 @@
       <div class="container why-grid">
         <div class="why-visual">
           <img src="assets/factory-floor.webp" alt="Shandong Ruifeng Laser production workshop with RF series fiber laser cutting machines" loading="lazy">
-          <div class="why-badge">SHANDONG RUIFENG LASER · QUFU, CHINA</div>
+          <div class="why-badge" data-i18n="fac.badge">SHANDONG RUIFENG LASER · QUFU, CHINA</div>
         </div>
         <div>
-          <p class="eyebrow">03 / WHY RUIFENG</p>
-          <h2>Engineered, tested, and supported for the long run.</h2>
+          <p class="eyebrow" data-i18n="fac.eyebrow">03 / WHY RUIFENG</p>
+          <h2 data-i18n="fac.h2">Engineered, tested, and supported for the long run.</h2>
           <div class="why-list">
-            <div class="why-item"><span class="num">01</span><div><h4>Heat-treated machine bed for long-term stability</h4><p>600°C high-temperature stress relief, 12 m gantry milling and 24 h furnace cooling keep the RF-T bed dimensionally stable.</p></div></div>
-            <div class="why-item"><span class="num">02</span><div><h4>Proven global component brands</h4><p>RECI / MAX fiber sources, Raytools auto-focus heads, Friendess X3 control, VEICHI servos, HIWIN P-grade guides and Hanli chillers.</p></div></div>
-            <div class="why-item"><span class="num">03</span><div><h4>Pre-shipment &amp; on-site acceptance</h4><p>Buyers inspect sample cuts and performance reports before dispatch, followed by final acceptance after installation at your plant.</p></div></div>
-            <div class="why-item"><span class="num">04</span><div><h4>Operator training &amp; technical service</h4><p>Training for 2–4 operators on independent operation and maintenance, plus phone/video diagnostics and on-site service when needed.</p></div></div>
+            <div class="why-item"><span class="num">01</span><div><h4 data-i18n="fac.w1h">Heat-treated machine bed for long-term stability</h4><p data-i18n="fac.w1p">600°C high-temperature stress relief, 12 m gantry milling and 24 h furnace cooling keep the RF-T bed dimensionally stable.</p></div></div>
+            <div class="why-item"><span class="num">02</span><div><h4 data-i18n="fac.w2h">Proven global component brands</h4><p data-i18n="fac.w2p">RECI / MAX fiber sources, Raytools auto-focus heads, Friendess X3 control, VEICHI servos, HIWIN P-grade guides and Hanli chillers.</p></div></div>
+            <div class="why-item"><span class="num">03</span><div><h4 data-i18n="fac.w3h">Pre-shipment &amp; on-site acceptance</h4><p data-i18n="fac.w3p">Buyers inspect sample cuts and performance reports before dispatch, followed by final acceptance after installation at your plant.</p></div></div>
+            <div class="why-item"><span class="num">04</span><div><h4 data-i18n="fac.w4h">Operator training &amp; technical service</h4><p data-i18n="fac.w4p">Training for 2–4 operators on independent operation and maintenance, plus phone/video diagnostics and on-site service when needed.</p></div></div>
           </div>
           <div class="why-stats">
-            <div><strong>0.5–35 mm</strong><span>Sheet Cutting</span></div>
-            <div><strong>0.03 mm/m</strong><span>Positioning</span></div>
-            <div><strong>IP65</strong><span>LOR Protection</span></div>
+            <div><strong>0.5–35 mm</strong><span data-i18n="fac.s1">Sheet Cutting</span></div>
+            <div><strong>0.03 mm/m</strong><span data-i18n="spec.positioning">Positioning</span></div>
+            <div><strong>IP65</strong><span data-i18n="fac.s3">LOR Protection</span></div>
           </div>
         </div>
       </div>
@@ -572,26 +596,26 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-num">04 / QUICK COMPARISON</p>
-            <h2>Model lineup at a glance</h2>
+            <p class="section-num" data-i18n="cmp.num">04 / QUICK COMPARISON</p>
+            <h2 data-i18n="cmp.h2">Model lineup at a glance</h2>
           </div>
-          <p class="desc">Standard configurations listed below. Custom power, working areas and automation are available on request.</p>
+          <p class="desc" data-i18n="cmp.desc">Standard configurations listed below. Custom power, working areas and automation are available on request.</p>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Product Line</th><th>Series</th><th>Power Range</th><th>Primary Process</th><th>Cooling</th><th>Typical Industries</th></tr>
+              <tr><th data-i18n="cmp.th1">Product Line</th><th data-i18n="cmp.th2">Series</th><th data-i18n="cmp.th3">Power Range</th><th data-i18n="cmp.th4">Primary Process</th><th data-i18n="cmp.th5">Cooling</th><th data-i18n="cmp.th6">Typical Industries</th></tr>
             </thead>
             <tbody>
-              <tr><td>LOR Laser Obstacle Clearer</td><td>LOR500 – LOR2000</td><td>500W – 2000W CW</td><td>Non-contact obstacle removal, 300–350 m</td><td>Air / Water Cooled</td><td>Power utilities, railways</td></tr>
-              <tr><td>RF-T Fiber Laser Cutter</td><td>RF-3015T / 4020T / 6020T</td><td>1000W – 12000W</td><td>0.5–35 mm sheet &amp; Ø20–150 mm tube</td><td>Industrial Chiller</td><td>Fabrication, machinery, automotive</td></tr>
-              <tr><td>LCG Pulsed Laser Cleaner</td><td>LCG300 / LCG500 / LCG1000</td><td>300W / 500W / 1000W</td><td>Rust, paint, oil, coating &amp; oxide removal</td><td>Integrated Water Cooling</td><td>Aerospace, rail, shipbuilding, molds</td></tr>
-              <tr><td>RF-W Handheld Laser Welder</td><td>RF-W1000 – W3000</td><td>1000W – 3000W</td><td>0.4–7 mm sheet metal welding</td><td>Built-in Chiller</td><td>Kitchenware, sheet metal, doors &amp; windows</td></tr>
-              <tr><td>Portable Laser Coding System</td><td>Coding Control Platform</td><td>0–100% software controlled</td><td>Text / graphics / barcode / 2D code</td><td>Depends on laser source</td><td>Traceability, packaging, production lines</td></tr>
+              <tr data-i18n-html="cmp.r1"><td>LOR Laser Obstacle Clearer</td><td>LOR500 – LOR2000</td><td>500W – 2000W CW</td><td>Non-contact obstacle removal, 300–350 m</td><td>Air / Water Cooled</td><td>Power utilities, railways</td></tr>
+              <tr data-i18n-html="cmp.r2"><td>RF-T Fiber Laser Cutter</td><td>RF-3015T / 4020T / 6020T</td><td>1000W – 12000W</td><td>0.5–35 mm sheet &amp; Ø20–150 mm tube</td><td>Industrial Chiller</td><td>Fabrication, machinery, automotive</td></tr>
+              <tr data-i18n-html="cmp.r3"><td>LCG Pulsed Laser Cleaner</td><td>LCG300 / LCG500 / LCG1000</td><td>300W / 500W / 1000W</td><td>Rust, paint, oil, coating &amp; oxide removal</td><td>Integrated Water Cooling</td><td>Aerospace, rail, shipbuilding, molds</td></tr>
+              <tr data-i18n-html="cmp.r4"><td>RF-W Handheld Laser Welder</td><td>RF-W1000 – W3000</td><td>1000W – 3000W</td><td>0.4–7 mm sheet metal welding</td><td>Built-in Chiller</td><td>Kitchenware, sheet metal, doors &amp; windows</td></tr>
+              <tr data-i18n-html="cmp.r5"><td>Portable Laser Coding System</td><td>Coding Control Platform</td><td>0–100% software controlled</td><td>Text / graphics / barcode / 2D code</td><td>Depends on laser source</td><td>Traceability, packaging, production lines</td></tr>
             </tbody>
           </table>
         </div>
-        <p style="font-size:11px;color:var(--muted);margin:12px 0 0;">All specifications are subject to the final configuration confirmed in your quotation.</p>
+        <p style="font-size:11px;color:var(--muted);margin:12px 0 0;" data-i18n="cmp.note">All specifications are subject to the final configuration confirmed in your quotation.</p>
       </div>
     </section>
 
@@ -599,16 +623,16 @@
     <section class="section" id="faq">
       <div class="container faq-wrap">
         <div>
-          <p class="eyebrow">05 / TECHNICAL SUPPORT</p>
-          <h2>Frequently asked questions</h2>
-          <p style="color:var(--muted);font-weight:300;margin-top:18px;">Need an engineer's answer? Email <strong style="color:var(--text);font-weight:500;">741083759@qq.com</strong>, add WeChat <strong style="color:var(--text);font-weight:500;">RF13395373949</strong> or WhatsApp <strong style="color:var(--text);font-weight:500;">lijunliu351</strong>, or use the RFQ form below.</p>
+          <p class="eyebrow" data-i18n="faq.num">05 / TECHNICAL SUPPORT</p>
+          <h2 data-i18n="faq.h2">Frequently asked questions</h2>
+          <p style="color:var(--muted);font-weight:300;margin-top:18px;" data-i18n-html="faq.contact">Need an engineer's answer? Email <strong style="color:var(--text);font-weight:500;">741083759@qq.com</strong>, add WeChat <strong style="color:var(--text);font-weight:500;">RF13395373949</strong> or WhatsApp <strong style="color:var(--text);font-weight:500;">lijunliu351</strong>, or use the RFQ form below.</p>
         </div>
         <div class="faq-list">
-          <div class="faq-item"><button class="faq-q">How do I choose the right LOR obstacle clearer power?<span class="plus">+</span></button><div class="faq-a"><p>LOR500 is suited to routine objects such as plastic bags and kite strings; LOR1000–LOR1500 are general-purpose for tree branches and thick plastic sheeting; LOR2000 handles heavy branches and advertising banners. Effective working distance is 300–350 m.</p></div></div>
-          <div class="faq-item"><button class="faq-q">What site conditions are required for the RF-T laser cutter?<span class="plus">+</span></button><div class="faq-a"><p>380V / 50Hz supply with capacity ≥50 kVA, stable grounding resistance below 3Ω, oxygen and nitrogen at 99.99% purity, ambient temperature 5–30°C and humidity below 70%. A non-settling foundation is required.</p></div></div>
-          <div class="faq-item"><button class="faq-q">How does machine acceptance and operator training work?<span class="plus">+</span></button><div class="faq-a"><p>Before shipment, buyers may attend pre-acceptance to witness sample cutting and review the performance test report and certificate. After on-site installation, final acceptance is signed. We train 2–4 operators to operate and maintain the machine independently.</p></div></div>
-          <div class="faq-item"><button class="faq-q">What after-sales support is provided?<span class="plus">+</span></button><div class="faq-a"><p>We set up a user file for every machine. For faults, our technicians guide diagnosis and repair by phone and video; if the issue cannot be resolved remotely, an engineer is arranged for on-site maintenance.</p></div></div>
-          <div class="faq-item"><button class="faq-q">What safety features does the LOR laser obstacle clearer have?<span class="plus">+</span></button><div class="faq-a"><p>The LOR series is a Class 4 laser system with over-temperature and over-current protection, anti-interference design, misfire locking and an emergency stop. It is operated via wireless remote (≥500 m) or remote control, with reference to DL/T 1990 and GB 7247.1.</p></div></div>
+          <div class="faq-item"><button class="faq-q" data-i18n-html="faq.q1">How do I choose the right LOR obstacle clearer power?<span class="plus">+</span></button><div class="faq-a"><p data-i18n="faq.a1">LOR500 is suited to routine objects such as plastic bags and kite strings; LOR1000–LOR1500 are general-purpose for tree branches and thick plastic sheeting; LOR2000 handles heavy branches and advertising banners. Effective working distance is 300–350 m.</p></div></div>
+          <div class="faq-item"><button class="faq-q" data-i18n-html="faq.q2">What site conditions are required for the RF-T laser cutter?<span class="plus">+</span></button><div class="faq-a"><p data-i18n="faq.a2">380V / 50Hz supply with capacity ≥50 kVA, stable grounding resistance below 3Ω, oxygen and nitrogen at 99.99% purity, ambient temperature 5–30°C and humidity below 70%. A non-settling foundation is required.</p></div></div>
+          <div class="faq-item"><button class="faq-q" data-i18n-html="faq.q3">How does machine acceptance and operator training work?<span class="plus">+</span></button><div class="faq-a"><p data-i18n="faq.a3">Before shipment, buyers may attend pre-acceptance to witness sample cutting and review the performance test report and certificate. After on-site installation, final acceptance is signed. We train 2–4 operators to operate and maintain the machine independently.</p></div></div>
+          <div class="faq-item"><button class="faq-q" data-i18n-html="faq.q4">What after-sales support is provided?<span class="plus">+</span></button><div class="faq-a"><p data-i18n="faq.a4">We set up a user file for every machine. For faults, our technicians guide diagnosis and repair by phone and video; if the issue cannot be resolved remotely, an engineer is arranged for on-site maintenance.</p></div></div>
+          <div class="faq-item"><button class="faq-q" data-i18n-html="faq.q5">What safety features does the LOR laser obstacle clearer have?<span class="plus">+</span></button><div class="faq-a"><p data-i18n="faq.a5">The LOR series is a Class 4 laser system with over-temperature and over-current protection, anti-interference design, misfire locking and an emergency stop. It is operated via wireless remote (≥500 m) or remote control, with reference to DL/T 1990 and GB 7247.1.</p></div></div>
         </div>
       </div>
     </section>
@@ -617,30 +641,30 @@
     <section class="section section-alt" id="rfq">
       <div class="container rfq-wrap">
         <div class="rfq-info">
-          <p class="eyebrow">06 / REQUEST A QUOTATION</p>
-          <h2>Tell us your application.<br>We'll size the right machine.</h2>
-          <p>Send material, thickness, throughput or working environment — our engineers reply with a configuration and FOB / CIF quotation within 24 hours.</p>
+          <p class="eyebrow" data-i18n="rfq.num">06 / REQUEST A QUOTATION</p>
+          <h2 data-i18n-html="rfq.h2">Tell us your application.<br>We'll size the right machine.</h2>
+          <p data-i18n="rfq.desc">Send material, thickness, throughput or working environment — our engineers reply with a configuration and FOB / CIF quotation within 24 hours.</p>
           <div class="rfq-contacts">
-            <div><span>Sales Email</span><strong>741083759@qq.com</strong></div>
-            <div><span>WhatsApp / Phone</span><strong>+86 133 9537 3949</strong></div>
-            <div><span>WeChat</span><div class="wx-row"><strong>RF13395373949</strong><button type="button" class="copy-id" data-copy="RF13395373949">Copy ID</button></div></div>
-            <div><span>WhatsApp ID</span><div class="wx-row"><strong>lijunliu351</strong><button type="button" class="copy-id" data-copy="lijunliu351">Copy ID</button></div></div>
-            <div><span>Response Time</span><strong>Within 24 hours (Mon–Sat)</strong></div>
+            <div><span data-i18n="rfq.l1">Sales Email</span><strong>741083759@qq.com</strong></div>
+            <div><span data-i18n="rfq.l2">WhatsApp / Phone</span><strong>+86 133 9537 3949</strong></div>
+            <div><span data-i18n="rfq.l3">WeChat</span><div class="wx-row"><strong>RF13395373949</strong><button type="button" class="copy-id" data-copy="RF13395373949" data-i18n="rfq.copy">Copy ID</button></div></div>
+            <div><span data-i18n="rfq.l4">WhatsApp ID</span><div class="wx-row"><strong>lijunliu351</strong><button type="button" class="copy-id" data-copy="lijunliu351" data-i18n="rfq.copy">Copy ID</button></div></div>
+            <div><span data-i18n="rfq.l5">Response Time</span><strong data-i18n="rfq.l5v">Within 24 hours (Mon–Sat)</strong></div>
           </div>
         </div>
         <form class="rfq-form" id="rfqForm" name="rfq">
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
-          <h3>Get a Factory Quotation</h3>
-          <p>All fields marked * are required. Your information is used only to prepare your quotation.</p>
+          <h3 data-i18n="rfq.formh3">Get a Factory Quotation</h3>
+          <p data-i18n="rfq.formp">All fields marked * are required. Your information is used only to prepare your quotation.</p>
           <div class="form-grid">
-            <div class="field"><label for="rfqName">Full Name <i>*</i></label><input id="rfqName" required placeholder="Your name"></div>
-            <div class="field"><label for="rfqCompany">Company</label><input id="rfqCompany" placeholder="Company name"></div>
-            <div class="field"><label for="rfqEmail">Business Email <i>*</i></label><input id="rfqEmail" type="email" required placeholder="name@company.com"></div>
-            <div class="field"><label for="rfqPhone">WhatsApp / Phone</label><input id="rfqPhone" placeholder="+1 555 000 0000"></div>
-            <div class="field"><label for="rfqCountry">Country <i>*</i></label><input id="rfqCountry" required placeholder="Destination country"></div>
-            <div class="field"><label for="rfqMachine">Interested Machine <i>*</i></label>
+            <div class="field"><label for="rfqName" data-i18n="rfq.name">Full Name <i>*</i></label><input id="rfqName" required placeholder="Your name" data-i18n-ph="ph.name"></div>
+            <div class="field"><label for="rfqCompany" data-i18n="rfq.company">Company</label><input id="rfqCompany" placeholder="Company name" data-i18n-ph="ph.company"></div>
+            <div class="field"><label for="rfqEmail" data-i18n="rfq.email">Business Email <i>*</i></label><input id="rfqEmail" type="email" required placeholder="name@company.com" data-i18n-ph="ph.email"></div>
+            <div class="field"><label for="rfqPhone" data-i18n="rfq.phone">WhatsApp / Phone</label><input id="rfqPhone" placeholder="+1 555 000 0000" data-i18n-ph="ph.phone"></div>
+            <div class="field"><label for="rfqCountry" data-i18n="rfq.country">Country <i>*</i></label><input id="rfqCountry" required placeholder="Destination country" data-i18n-ph="ph.country"></div>
+            <div class="field"><label for="rfqMachine" data-i18n="rfq.machine">Interested Machine <i>*</i></label>
               <select id="rfqMachine" required>
-                <option value="">Select a product line</option>
+                <option value="" data-i18n="ph.select">Select a product line</option>
                 <option>Laser Obstacle Clearer</option>
                 <option>Fiber Laser Cutting Machine</option>
                 <option>LCG Pulsed Laser Cleaner</option>
@@ -649,10 +673,10 @@
                 <option>Custom Laser Solution</option>
               </select>
             </div>
-            <div class="field full"><label for="rfqMessage">Application Details</label><textarea id="rfqMessage" placeholder="Material type & thickness, required power, throughput, target market, or any special requirements..."></textarea></div>
+            <div class="field full"><label for="rfqMessage" data-i18n="rfq.details">Application Details</label><textarea id="rfqMessage" placeholder="Material type & thickness, required power, throughput, target market, or any special requirements..." data-i18n-ph="ph.message"></textarea></div>
           </div>
-          <button type="submit" class="btn btn-orange" id="rfqSubmit">Send RFQ Inquiry</button>
-          <p class="form-note" id="rfqNote">Inquiries are delivered directly to our sales inbox. We reply within 24 hours.</p>
+          <button type="submit" class="btn btn-orange" id="rfqSubmit" data-i18n="rfq.submit">Send RFQ Inquiry</button>
+          <p class="form-note" id="rfqNote" data-i18n="rfq.note">Inquiries are delivered directly to our sales inbox. We reply within 24 hours.</p>
         </form>
       </div>
     </section>
@@ -664,21 +688,21 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">RUIFENG<small>LASER SYSTEMS</small></span></a>
-          <p>Shandong Ruifeng Laser Technology Co., Ltd. — manufacturer of RF series fiber laser cutting machines, LOR series laser obstacle clearers and industrial laser processing systems.</p>
+          <p data-i18n="ft.desc">Shandong Ruifeng Laser Technology Co., Ltd. — manufacturer of RF series fiber laser cutting machines, LOR series laser obstacle clearers and industrial laser processing systems.</p>
           <div class="cert-badges"><span>ISO 9001</span><span>RECI / MAX</span><span>RAYTOOLS</span><span>HIWIN</span><span>FRIENDESS</span><span>DL/T 1990</span></div>
         </div>
-        <div class="footer-col"><h4>Products</h4><a href="#products">Laser Obstacle Clearer</a><a href="#products">Fiber Laser Cutter</a><a href="#products">Laser Cleaner</a><a href="#products">Laser Welder</a><a href="#products">Laser Coding System</a></div>
-        <div class="footer-col"><h4>Support</h4><a href="#faq">Installation &amp; Training</a><a href="#faq">Warranty Policy</a><a href="#faq">Spare Parts</a><a href="#faq">Technical Downloads</a><a href="#rfq">Contact Engineering</a></div>
-        <div class="footer-col"><h4>Contact</h4><span>741083759@qq.com</span><span>Tel / WhatsApp: +86 133 9537 3949</span><span>Tel: +86 537 4436890</span><span>WeChat: RF13395373949</span><span>WhatsApp ID: lijunliu351</span><span>Chunjiu East Road, Qufu, Shandong, China</span></div>
+        <div class="footer-col"><h4 data-i18n="ft.h1">Products</h4><a href="#products" data-i18n="ft.p1">Laser Obstacle Clearer</a><a href="#products" data-i18n="ft.p2">Fiber Laser Cutter</a><a href="#products" data-i18n="ft.p3">Laser Cleaner</a><a href="#products" data-i18n="ft.p4">Laser Welder</a><a href="#products" data-i18n="ft.p5">Laser Coding System</a></div>
+        <div class="footer-col"><h4 data-i18n="ft.h2">Support</h4><a href="#faq" data-i18n="ft.s1">Installation &amp; Training</a><a href="#faq" data-i18n="ft.s2">Warranty Policy</a><a href="#faq" data-i18n="ft.s3">Spare Parts</a><a href="#faq" data-i18n="ft.s4">Technical Downloads</a><a href="#rfq" data-i18n="ft.s5">Contact Engineering</a></div>
+        <div class="footer-col"><h4 data-i18n="ft.h3">Contact</h4><span>741083759@qq.com</span><span data-i18n="ft.wa">Tel / WhatsApp: +86 133 9537 3949</span><span>Tel: +86 537 4436890</span><span data-i18n="ft.wx">WeChat: RF13395373949</span><span data-i18n="ft.waid">WhatsApp ID: lijunliu351</span><span data-i18n="ft.addr">Chunjiu East Road, Qufu, Shandong, China</span></div>
       </div>
-      <div class="footer-bottom"><span>© 2026 RUIFENG Laser Systems. All rights reserved.</span><span>Privacy Policy · Terms of Use · Laser Safety Notice</span></div>
+      <div class="footer-bottom"><span data-i18n="ft.copy">© 2026 RUIFENG Laser Systems. All rights reserved.</span><span data-i18n="ft.legal">Privacy Policy · Terms of Use · Laser Safety Notice</span></div>
     </div>
   </footer>
 
   <!-- Spec Modal -->
   <div class="overlay" id="overlay"></div>
   <div class="modal" id="specModal" role="dialog" aria-modal="true" aria-label="Machine specifications">
-    <div class="modal-head"><span id="modalSeries">TECHNICAL SPECIFICATIONS</span><button id="modalClose" aria-label="Close" style="font-size:22px;color:var(--muted)">✕</button></div>
+    <div class="modal-head"><span id="modalSeries" data-i18n="modal.series">TECHNICAL SPECIFICATIONS</span><button id="modalClose" aria-label="Close" style="font-size:22px;color:var(--muted)">✕</button></div>
     <div class="modal-body">
       <img id="modalImage" src="" alt="">
       <div class="modal-details">
@@ -686,8 +710,8 @@
         <p id="modalDesc"></p>
         <table class="spec-table"><tbody id="modalSpecs"></tbody></table>
         <div class="modal-actions">
-          <button class="btn btn-orange btn-sm" id="modalQuote">Request a Quote</button>
-          <button class="btn btn-outline btn-sm" id="modalCatalog">Download Datasheet</button>
+          <button class="btn btn-orange btn-sm" id="modalQuote" data-i18n="modal.quote">Request a Quote</button>
+          <button class="btn btn-outline btn-sm" id="modalCatalog" data-i18n="modal.catalog">Download Datasheet</button>
         </div>
       </div>
     </div>
@@ -695,7 +719,7 @@
 
   <a class="wa-float" href="https://wa.me/8613395373949" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
     <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.1.2-.6.8-.7.9-.1.1-.3.1-.5 0-.2-.1-.9-.3-1.7-1.1-.6-.6-1-1.3-1.1-1.5-.1-.2 0-.3.1-.4l.4-.5c.1-.1.1-.3.2-.4 0-.1 0-.3-.1-.4l-.8-1.9c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.1 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z"/></svg>
-    <span>WhatsApp Us</span>
+    <span data-i18n="wa.float">WhatsApp Us</span>
   </a>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -828,9 +852,174 @@
       }
     };
 
+    const PRODUCT_SPECS_ZH = {
+      obstacle: {
+        series: 'LOR 系列 · 激光清障仪',
+        title: 'LOR 激光清障仪',
+        desc: '专为带电线路运维设计，可在 350 米外非接触清除输电及铁路接触网上的树枝、塑料袋、风筝线、鸟巢与广告横幅，无需停电、无需登高作业。',
+        image: 'assets/machine-obstacle.webp',
+        specs: [
+          ['可选型号', 'LOR500 / LOR1000 / LOR1500 / LOR2000'],
+          ['激光器类型', '连续波光纤激光器，1064 / 1070 / 1080 nm'],
+          ['输出功率', '500W – 2000W 连续可调'],
+          ['光束质量 / 光斑', 'M² ≤ 1.2 – 1.5；300 m 处光斑 ≤ 12 – 20 mm'],
+          ['作业距离', '最大 300 – 350 m；1 – 300 m 动态调焦'],
+          ['瞄准系统', '5–40× 电子变焦、同轴绿/红指示光 ≥20mW、1080P 高清摄像头实时回传'],
+          ['云台', '水平 0–360° / 俯仰 -15° 至 +90°'],
+          ['冷却方式', '风冷（便携型）/ 水冷（大功率型）'],
+          ['续航 / 重量', '单电池 60–90 分钟；便携型 ≤35 kg'],
+          ['防护等级', 'IP65 防尘防水'],
+          ['控制方式', '无线遥控 ≥500 m + 远程控制'],
+          ['安全保护', '4 类激光；过温、过流、抗干扰、误触发锁定与急停'],
+          ['参考标准', 'DL/T 1990、GB 7247.1'],
+          ['选型指南', '500W：塑料袋与风筝线 | 1000–1500W：树枝与厚塑料布 | 2000W：粗树枝与广告横幅']
+        ]
+      },
+      cutting: {
+        series: 'RF-T 系列 · T 型光纤激光切割机',
+        title: 'RF-T 光纤激光切割机',
+        desc: '由山东瑞丰激光科技有限公司制造。RF-T 系列可切割 0.5–35 mm 金属板材与 Ø20–150 mm 管材，采用 600℃ 热处理床身、双驱铝横梁与智能飞行切割控制。',
+        image: 'assets/machine-cutting.webp',
+        specs: [
+          ['可选型号', 'RF-3015T（3×1.5 m）/ RF-4020T（4×2 m）/ RF-6020T（6×2 m）'],
+          ['激光光源', '单模光纤激光器（RECI / MAX），1000W – 12000W'],
+          ['切割能力', '板材 0.5 – 35 mm；管材 Ø20–Ø150 mm × 3000 mm'],
+          ['快移速度 / 加速度', '140 m/min / 0.8G'],
+          ['定位精度', '0.03 mm/m；重复定位精度 ±0.03 mm'],
+          ['床身工艺', '600℃ 高温热处理、12 m 龙门铣削、24 h 炉内缓冷'],
+          ['核心配置', 'Raytools 自动聚焦切割头、Friendess X3 系统、伟创伺服、HIWIN P 级导轨、汉立冷水机'],
+          ['供电要求', '380V 50Hz；整机功率 <13 – 120 kVA'],
+          ['整机重量', '5,500 kg（参考配置）'],
+          ['可选结构', '单平台 / 双交换平台 / 全封闭 / 板管一体 / 专注切管 / 三维激光切割'],
+          ['现场条件', '≥50 kVA 电源、O₂ / N₂ 纯度 99.99%、5–30℃、湿度 <70%'],
+          ['售后服务', '发货前预验收与到厂终验收、2–4 人操作培训、电话/视频及上门服务']
+        ]
+      },
+      cleaning: {
+        series: 'LCG 系列 · 手持脉冲激光清洗机',
+        title: 'LCG 脉冲激光清洗机',
+        desc: '一体式脉冲激光清洗系统，无化学试剂、无研磨即可去除锈蚀、树脂、油漆、油污、涂层、镀层、氧化层及焊后残留。非接触作业，不损伤基材，支持手持或机械臂集成。',
+        image: 'assets/machine-cleaning.webp',
+        specs: [
+          ['可选型号', 'LCG300 / LCG500 / LCG1000'],
+          ['工作模式 / 波长', '脉冲；1064 nm'],
+          ['激光功率', '300W / 500W / 1000W；10–100% 可调'],
+          ['频率 / 单脉冲能量', '1–1000 kHz；最大单脉冲能量 15 mJ / 50 mJ / 50 mJ'],
+          ['清洗头', '1.3 kg / 1.6 kg；10 m 光纤线'],
+          ['清洗幅面', '最大 150 × 150 mm（可选多种场镜）'],
+          ['控制系统', '8 种清洗模式、10 项安全报警、15 种语言、9 组可保存工艺配方、IO / Modbus 通讯，支持定制 Logo 与界面'],
+          ['镜头保护', '风道多孔环形气刀设计；气压 0.5–0.8 MPa'],
+          ['冷却方式', '一体式水冷 25–28℃；使用纯净水/去离子水或清洁防冻液'],
+          ['总功率 / 电源', '2 kW / 3 kW / 7 kW；AC 100–240V，50/60Hz（按目的地选配）'],
+          ['整机尺寸 / 重量', '700 × 500 × 850 mm；净重 125 / 130 / 180 kg'],
+          ['使用环境', '0–40℃、湿度 ≤80%、洁净无尘、无凝露、无振动'],
+          ['可清洗材料', '钢、铝、镁、铜、木材、石材、电子元件、复合材料、塑料、玻璃、橡胶'],
+          ['应用领域', '航空航天、轨道交通、汽车、机床、船舶、电子、食品加工、模具及不锈钢/铝制品'],
+          ['质量与安全', 'ISO 9001 质量体系；4 类激光，须佩戴 1064 nm 防护眼镜']
+        ]
+      },
+      welding: {
+        series: 'RF-W 系列 · 手持光纤激光焊接机',
+        title: 'RF-W 手持激光焊接机',
+        desc: 'RF-W 系列焊缝成型美观一致、热影响区小、变形量低。配焊接/切割/除锈三合一手持焊枪、自动送丝机与内置冷水机，可完成不锈钢、镀锌板、铁、铜、铝等复杂焊缝焊接。',
+        image: 'assets/machine-welding.webp',
+        specs: [
+          ['可选型号', 'RF-W1000 / RF-W1500 / RF-W2000 / RF-W3000'],
+          ['激光光源', '光纤激光器，波长 1070–1090 nm，调制频率 1–5000 Hz'],
+          ['功率稳定性 / 光束', '±2%；纤芯 50 µm；BPP (M²) 1.5；10 m 光纤线'],
+          ['耗电功率', '激光器 3.5 / 5 / 6.5 / 10 kW；冷水机 1.7 / 1.7 / 2.5 / 3 kW'],
+          ['整机总功率', '6.0 / 7.0 / 9.0 / 11 kW'],
+          ['供电电源', '220V（1000W / 1500W）；380V（2000W / 3000W）'],
+          ['整机尺寸 / 重量', '115×65×100 cm；230 / 230 / 270 / 290 kg（±20 kg）；出口木箱 1220×720×1320 mm'],
+          ['手持焊枪', '0.7–0.95 kg；12 m 枪线；摆动速度 2–6000 mm/s；光斑宽 0–5 mm；耐压 ≤10 bar'],
+          ['焊接模式', '点焊 / 直焊 / 脉冲或 6 种摆动模式；焊/切/清洗三合一；14 种语言'],
+          ['送丝机', '数字步进送丝，530×200×450 mm，送丝管约 3 m；焊丝 Ø0.8–1.6 mm（2000–3000W 支持 Ø2.0 mm）'],
+          ['可焊厚度', '0.4 – 7.0 mm 不锈钢、镀锌板、铁、铜、铝'],
+          ['保护气体', '按材料选用氩气（Ar）、氮气（N₂）或 CO₂'],
+          ['核心配置', '东莞全冠 / 武汉汉立冷水机、锐凌 D105 三合一焊枪、明纬电源、正泰漏电保护器'],
+          ['安装条件', '5–38℃、湿度 30–85% 无凝露、无粉尘油污及腐蚀性气体、配隔离稳压器与良好接地'],
+          ['质保与服务', '激光器 2 年、整机 1 年、终身维护（易损件除外）；24 小时服务响应'],
+          ['参考标准', 'GB 7247-87、GB 10320-88']
+        ]
+      },
+      marking: {
+        series: '便携式激光喷码控制系统',
+        title: '便携式激光喷码控制系统',
+        desc: '配备直观触控界面的便携式激光喷码控制平台，适用于永久标刻与在线喷码。兼容光纤、CO₂ 与端泵激光器，支持灵活内容编辑、红光预览与外部数据通讯。',
+        image: 'assets/machine-marking.webp',
+        specs: [
+          ['适配激光器', '主流光纤、CO₂ 及端泵激光器'],
+          ['激光参数控制', '软件可调电流、脉冲频率、占空比；输出功率 0–100%'],
+          ['运动参数', '标刻速度（mm/s）、跳标速度（mm/s）、跳跃延迟、脉冲频率（kHz）'],
+          ['振镜设置', 'X/Y 轴原点与范围、比例校准、振镜校正、红光对位'],
+          ['可标刻内容', '文本、几何图形、矢量/位图图像、条形码、二维码、外部数据元素'],
+          ['填充模式', '单向 / 双向 / 优化双向 / 弓形填充，角度可调'],
+          ['CO₂ 优化', '首脉冲抑制，可设起始功率、功率增量、脉宽与频率'],
+          ['数据通讯', '串口（短字符串）与以太网/网口，接收产线外部数据'],
+          ['流程功能', '用户登录、文件新建/复制/删除/导入/导出、标刻校验、屏保'],
+          ['生产模式', '便携式喷码与流水线/传送带在线作业'],
+          ['说明', '最终激光功率、标刻幅面与速度取决于所选激光器及振镜配置']
+        ]
+      }
+    };
+
     const $ = (s) => document.querySelector(s);
     const $$ = (s) => Array.from(document.querySelectorAll(s));
     let currentSpecKey = null;
+    const I18N = {
+      en: {"util.company": "<i class=\"dot\"></i> Shandong Ruifeng Laser Technology Co., Ltd. · Qufu, China", "util.promise": "Factory Direct &nbsp;|&nbsp; Pre &amp; Final Acceptance &nbsp;|&nbsp; Operator Training Included", "nav.products": "Products", "nav.solutions": "Applications", "nav.factory": "Factory", "nav.specs": "Specifications", "nav.faq": "Support", "nav.quote": "Get a Quote", "hero.eyebrow": "Shandong Ruifeng Laser Technology Co., Ltd.", "hero.h1": "Precision Laser Systems<br>Built for Real-World Demand.", "hero.sub": "RF series fiber laser cutting machines, LOR series laser obstacle clearers, plus laser cleaning, welding and marking systems — engineered and supplied factory-direct for distributors and industrial users worldwide.", "hero.cta1": "Request a Quote", "hero.cta2": "Explore Machines", "hero.m1": "Product Lines", "hero.m2": "Fiber Cutting", "hero.m3": "Clearing Range", "cert.1": "RECI / MAX<small>Fiber Laser Sources</small>", "cert.2": "RAYTOOLS<small>Auto-Focus Cutting Head</small>", "cert.3": "HIWIN P-GRADE<small>Precision Linear Guides</small>", "cert.4": "FRIENDESS X3<small>Flight-Cutting System</small>", "cert.5": "PRE &amp; FINAL<small>Machine Acceptance</small>", "cert.6": "ISO 9001<small>Quality Management System</small>", "prod.num": "01 / PRODUCT MATRIX", "prod.h2": "Five laser lines. One engineering standard.", "prod.desc": "Select a machine category to view full specifications, or send us your material and throughput requirements for a tailored configuration.", "filter.all": "All Machines", "filter.clearing": "Obstacle Clearing", "filter.cutting": "Cutting", "filter.cleaning": "Cleaning", "filter.welding": "Welding", "filter.marking": "Marking", "c1.tag": "UTILITIES", "c1.title": "LOR Laser Obstacle Clearer", "c1.desc": "Non-contact removal of tree branches, plastic bags, kites, bird nests and banners from energized power lines and railway corridors — no shutdown required.", "c1.s2": "Max Range", "c1.s3": "Targeting", "c1.s4": "Protection", "c2.tag": "FABRICATION", "c2.title": "RF-T Fiber Laser Cutter", "c2.desc": "T-type single-mode fiber laser cutting machine for 0.5–35 mm metal sheets and Ø20–150 mm tubes, with Raytools auto-focus head and heat-treated bed.", "c2.s2": "Working Area", "c2.s3": "Rapid Speed", "c3.tag": "MAINTENANCE", "c3.title": "LCG Pulsed Laser Cleaner", "c3.desc": "Non-contact, chemical-free removal of rust, paint, oil, coatings, plating and oxide layers — with an all-in-one cabinet, 8 cleaning modes and 150×150 mm cleaning width.", "c3.s3": "Cleaning Width", "c4.tag": "JOINING", "c4.title": "RF-W Handheld Laser Welder", "c4.desc": "Handheld fiber laser welding with automatic wire feeder, 3-in-1 welding / cutting / cleaning gun and minimal heat distortion for 0.4–7 mm sheet metal.", "c4.s3": "Wire Feed", "c5.tag": "TRACEABILITY", "c5.title": "Portable Laser Coding System", "c5.desc": "Versatile laser coding control system compatible with fiber, CO₂ and end-pumped lasers — mark text, graphics, barcodes and 2D codes with red-light preview and production-line communication.", "c5.s1": "Laser Support", "c5.s2": "Power Control", "c5.s3": "Mark Content", "c5.s4": "Communication", "spec.laserPower": "Laser Power", "spec.wavelength": "Wavelength", "spec.powerSupply": "Power Supply", "spec.positioning": "Positioning", "btn.viewSpecs": "View Specs", "btn.getQuote": "Get Quote", "oem.eyebrow": "CUSTOM ENGINEERING", "oem.h3": "Need a custom configuration?", "oem.p": "We build to specification for distributors, system integrators and industrial plants — from single units to container-scale orders.", "oem.li1": "Custom laser power, optics &amp; working area", "oem.li2": "Private labeling &amp; UI localization", "oem.li3": "Pre-shipment &amp; final acceptance support", "oem.li4": "On-site installation &amp; operator training", "oem.cta": "Talk to an Engineer", "sol.num": "02 / APPLICATIONS", "sol.h2": "Where RUIFENG works", "sol.desc": "From live-grid maintenance to high-volume production lines, our systems are engineered around the operating environment.", "sol.1": "<div class=\"idx\">01</div><h3>Power Grid &amp; Rail</h3><p>Non-contact clearing of vegetation and foreign objects on energized lines without shutdown.</p><a href=\"#rfq\" data-quote=\"Laser Obstacle Clearer\">Inquire →</a>", "sol.2": "<div class=\"idx\">02</div><h3>Sheet Metal Fabrication</h3><p>Sharp, burr-free cutting of steel, aluminum and alloy plates for machinery and enclosures.</p><a href=\"#rfq\" data-quote=\"Fiber Laser Cutting Machine\">Inquire →</a>", "sol.3": "<div class=\"idx\">03</div><h3>Surface Restoration</h3><p>Chemical-free rust, paint, oil and coating removal for aerospace, rail, shipbuilding and molds.</p><a href=\"#rfq\" data-quote=\"LCG Pulsed Laser Cleaner\">Inquire →</a>", "sol.4": "<div class=\"idx\">04</div><h3>Kitchenware &amp; Metalwork</h3><p>Low-distortion welding of stainless, galvanized and aluminum sheet for cabinets, railings and enclosures.</p><a href=\"#rfq\" data-quote=\"RF-W Handheld Laser Welder\">Inquire →</a>", "sol.5": "<div class=\"idx\">05</div><h3>Coding &amp; Traceability</h3><p>Permanent serials, barcodes and 2D codes with external production data via serial or Ethernet.</p><a href=\"#rfq\" data-quote=\"Portable Laser Coding System\">Inquire →</a>", "fac.badge": "SHANDONG RUIFENG LASER · QUFU, CHINA", "fac.eyebrow": "03 / WHY RUIFENG", "fac.h2": "Engineered, tested, and supported for the long run.", "fac.w1h": "Heat-treated machine bed for long-term stability", "fac.w1p": "600°C high-temperature stress relief, 12 m gantry milling and 24 h furnace cooling keep the RF-T bed dimensionally stable.", "fac.w2h": "Proven global component brands", "fac.w2p": "RECI / MAX fiber sources, Raytools auto-focus heads, Friendess X3 control, VEICHI servos, HIWIN P-grade guides and Hanli chillers.", "fac.w3h": "Pre-shipment &amp; on-site acceptance", "fac.w3p": "Buyers inspect sample cuts and performance reports before dispatch, followed by final acceptance after installation at your plant.", "fac.w4h": "Operator training &amp; technical service", "fac.w4p": "Training for 2–4 operators on independent operation and maintenance, plus phone/video diagnostics and on-site service when needed.", "fac.s1": "Sheet Cutting", "fac.s3": "LOR Protection", "cmp.num": "04 / QUICK COMPARISON", "cmp.h2": "Model lineup at a glance", "cmp.desc": "Standard configurations listed below. Custom power, working areas and automation are available on request.", "cmp.th1": "Product Line", "cmp.th2": "Series", "cmp.th3": "Power Range", "cmp.th4": "Primary Process", "cmp.th5": "Cooling", "cmp.th6": "Typical Industries", "cmp.r1": "<td>LOR Laser Obstacle Clearer</td><td>LOR500 – LOR2000</td><td>500W – 2000W CW</td><td>Non-contact obstacle removal, 300–350 m</td><td>Air / Water Cooled</td><td>Power utilities, railways</td>", "cmp.r2": "<td>RF-T Fiber Laser Cutter</td><td>RF-3015T / 4020T / 6020T</td><td>1000W – 12000W</td><td>0.5–35 mm sheet &amp; Ø20–150 mm tube</td><td>Industrial Chiller</td><td>Fabrication, machinery, automotive</td>", "cmp.r3": "<td>LCG Pulsed Laser Cleaner</td><td>LCG300 / LCG500 / LCG1000</td><td>300W / 500W / 1000W</td><td>Rust, paint, oil, coating &amp; oxide removal</td><td>Integrated Water Cooling</td><td>Aerospace, rail, shipbuilding, molds</td>", "cmp.r4": "<td>RF-W Handheld Laser Welder</td><td>RF-W1000 – W3000</td><td>1000W – 3000W</td><td>0.4–7 mm sheet metal welding</td><td>Built-in Chiller</td><td>Kitchenware, sheet metal, doors &amp; windows</td>", "cmp.r5": "<td>Portable Laser Coding System</td><td>Coding Control Platform</td><td>0–100% software controlled</td><td>Text / graphics / barcode / 2D code</td><td>Depends on laser source</td><td>Traceability, packaging, production lines</td>", "cmp.note": "All specifications are subject to the final configuration confirmed in your quotation.", "faq.num": "05 / TECHNICAL SUPPORT", "faq.h2": "Frequently asked questions", "faq.contact": "Need an engineer's answer? Email <strong style=\"color:var(--text);font-weight:500;\">741083759@qq.com</strong>, add WeChat <strong style=\"color:var(--text);font-weight:500;\">RF13395373949</strong> or WhatsApp <strong style=\"color:var(--text);font-weight:500;\">lijunliu351</strong>, or use the RFQ form below.", "faq.q1": "How do I choose the right LOR obstacle clearer power?<span class=\"plus\">+</span>", "faq.a1": "LOR500 is suited to routine objects such as plastic bags and kite strings; LOR1000–LOR1500 are general-purpose for tree branches and thick plastic sheeting; LOR2000 handles heavy branches and advertising banners. Effective working distance is 300–350 m.", "faq.q2": "What site conditions are required for the RF-T laser cutter?<span class=\"plus\">+</span>", "faq.a2": "380V / 50Hz supply with capacity ≥50 kVA, stable grounding resistance below 3Ω, oxygen and nitrogen at 99.99% purity, ambient temperature 5–30°C and humidity below 70%. A non-settling foundation is required.", "faq.q3": "How does machine acceptance and operator training work?<span class=\"plus\">+</span>", "faq.a3": "Before shipment, buyers may attend pre-acceptance to witness sample cutting and review the performance test report and certificate. After on-site installation, final acceptance is signed. We train 2–4 operators to operate and maintain the machine independently.", "faq.q4": "What after-sales support is provided?<span class=\"plus\">+</span>", "faq.a4": "We set up a user file for every machine. For faults, our technicians guide diagnosis and repair by phone and video; if the issue cannot be resolved remotely, an engineer is arranged for on-site maintenance.", "faq.q5": "What safety features does the LOR laser obstacle clearer have?<span class=\"plus\">+</span>", "faq.a5": "The LOR series is a Class 4 laser system with over-temperature and over-current protection, anti-interference design, misfire locking and an emergency stop. It is operated via wireless remote (≥500 m) or remote control, with reference to DL/T 1990 and GB 7247.1.", "rfq.num": "06 / REQUEST A QUOTATION", "rfq.h2": "Tell us your application.<br>We'll size the right machine.", "rfq.desc": "Send material, thickness, throughput or working environment — our engineers reply with a configuration and FOB / CIF quotation within 24 hours.", "rfq.l1": "Sales Email", "rfq.l2": "WhatsApp / Phone", "rfq.l3": "WeChat", "rfq.l4": "WhatsApp ID", "rfq.l5": "Response Time", "rfq.l5v": "Within 24 hours (Mon–Sat)", "rfq.copy": "Copy ID", "rfq.formh3": "Get a Factory Quotation", "rfq.formp": "All fields marked * are required. Your information is used only to prepare your quotation.", "rfq.name": "Full Name <i>*</i>", "rfq.company": "Company", "rfq.email": "Business Email <i>*</i>", "rfq.phone": "WhatsApp / Phone", "rfq.country": "Country <i>*</i>", "rfq.machine": "Interested Machine <i>*</i>", "rfq.details": "Application Details", "rfq.submit": "Send RFQ Inquiry", "rfq.note": "Inquiries are delivered directly to our sales inbox. We reply within 24 hours.", "ft.desc": "Shandong Ruifeng Laser Technology Co., Ltd. — manufacturer of RF series fiber laser cutting machines, LOR series laser obstacle clearers and industrial laser processing systems.", "ft.h1": "Products", "ft.p1": "Laser Obstacle Clearer", "ft.p2": "Fiber Laser Cutter", "ft.p3": "Laser Cleaner", "ft.p4": "Laser Welder", "ft.p5": "Laser Coding System", "ft.h2": "Support", "ft.s1": "Installation &amp; Training", "ft.s2": "Warranty Policy", "ft.s3": "Spare Parts", "ft.s4": "Technical Downloads", "ft.s5": "Contact Engineering", "ft.h3": "Contact", "ft.addr": "Chunjiu East Road, Qufu, Shandong, China", "ft.copy": "© 2026 RUIFENG Laser Systems. All rights reserved.", "ft.legal": "Privacy Policy · Terms of Use · Laser Safety Notice", "modal.series": "TECHNICAL SPECIFICATIONS", "modal.quote": "Request a Quote", "modal.catalog": "Download Datasheet", "wa.float": "WhatsApp Us", "ph.name": "Your name", "ph.company": "Company name", "ph.email": "name@company.com", "ph.phone": "+1 555 000 0000", "ph.country": "Destination country", "ph.select": "Select a product line", "ph.message": "Material type & thickness, required power, throughput, target market, or any special requirements...", "v.ip65": "IP65 · ≤35 kg Portable", "v.zoom": "5–40× Zoom + 1080P", "v.cleanw": "Up to 150 × 150 mm", "v.feeder": "Auto Feeder · 0.8 – 2.0 mm", "v.laserSup": "Fiber / CO₂ / End-Pumped", "v.pwm": "0–100% Software PWM", "v.mark": "Text / Barcode / 2D Code", "v.comm": "Serial + Ethernet", "ft.wa": "Tel / WhatsApp: +86 133 9537 3949", "ft.wx": "WeChat: RF13395373949", "ft.waid": "WhatsApp ID: lijunliu351", "js.demo": "Demo: attach your PDF datasheet download link here", "js.selected": "Selected: ", "js.copied": "Copied: ", "js.contactId": "Contact ID: ", "js.sending": "Sending Inquiry...", "js.submitting": "Submitting your request to our engineering team...", "js.sent": "RFQ sent — our engineers will reply within 24 hours.", "js.received": "Inquiry received. For urgent requests, WhatsApp us at ", "js.note503": "Please send your inquiry to ", "js.note503b": " or WhatsApp ", "js.note503c": " (WhatsApp: ", "js.note503d": ", WeChat: ", "js.note503e": ").", "js.toast503": "Email delivery is being configured — please use the direct link below.", "js.noteFail": "Direct delivery is temporarily unavailable. Please email ", "js.noteFailB": " or WhatsApp ", "js.toastFail": "Could not send automatically — please use the email link below.", "js.mailSubject": "RFQ | ", "js.ariaMenu": "Open menu", "js.ariaClose": "Close menu", "js.ariaModal": "Machine specifications", "js.ariaWa": "Chat on WhatsApp", "js.metaTitle": "RUIFENG LASER — Fiber Laser Cutting, Obstacle Clearing, Cleaning, Welding & Marking Machines", "js.metaDesc": "Shandong Ruifeng Laser Technology Co., Ltd. manufactures RF series fiber laser cutting machines (1000W–12000W), LOR series laser obstacle clearers (500W–2000W), and industrial laser cleaning, welding and marking systems. Factory-direct quotation worldwide.", "js.ogTitle": "RUIFENG LASER — Industrial Laser Systems, Factory Direct", "js.ogDesc": "RF series fiber laser cutters and LOR series laser obstacle clearers, engineered and built by Shandong Ruifeng Laser Technology Co., Ltd."},
+      zh: {"util.company": "<i class=\"dot\"></i> 山东瑞丰激光科技有限公司 · 中国曲阜", "util.promise": "工厂直供 &nbsp;|&nbsp; 预验收与终验收 &nbsp;|&nbsp; 含操作培训", "nav.products": "产品中心", "nav.solutions": "应用场景", "nav.factory": "工厂实力", "nav.specs": "参数对比", "nav.faq": "技术支持", "nav.quote": "获取报价", "hero.eyebrow": "山东瑞丰激光科技有限公司", "hero.h1": "精密激光系统<br>为真实工业工况而生。", "hero.sub": "RF 系列光纤激光切割机、LOR 系列激光清障仪，以及激光清洗、焊接与打标系统——面向全球经销商与工业用户，工厂直供、按需定制。", "hero.cta1": "索取报价", "hero.cta2": "浏览设备", "hero.m1": "产品线", "hero.m2": "光纤切割功率", "hero.m3": "清障距离", "cert.1": "RECI / MAX<small>光纤激光器</small>", "cert.2": "RAYTOOLS<small>自动聚焦切割头</small>", "cert.3": "HIWIN P 级<small>高精度直线导轨</small>", "cert.4": "FRIENDESS X3<small>飞行切割控制系统</small>", "cert.5": "预验收 / 终验收<small>设备验收流程</small>", "cert.6": "ISO 9001<small>质量管理体系</small>", "prod.num": "01 / 产品矩阵", "prod.h2": "五大激光产品线，同一套工程标准。", "prod.desc": "选择设备类别查看完整参数，或告知材料与产能需求，我们将为您定制配置方案。", "filter.all": "全部设备", "filter.clearing": "激光清障", "filter.cutting": "激光切割", "filter.cleaning": "激光清洗", "filter.welding": "激光焊接", "filter.marking": "激光打标", "c1.tag": "电力运维", "c1.title": "LOR 激光清障仪", "c1.desc": "非接触清除带电输电线路与铁路接触网上的树枝、塑料袋、风筝、鸟巢及广告横幅，无需停电、无需登高。", "c1.s2": "最大射程", "c1.s3": "瞄准系统", "c1.s4": "防护等级", "c2.tag": "钣金加工", "c2.title": "RF-T 光纤激光切割机", "c2.desc": "T 型单平台单模光纤激光切割机，适用 0.5–35 mm 金属板材与 Ø20–150 mm 管材，配 Raytools 自动聚焦切割头与高温热处理床身。", "c2.s2": "加工幅面", "c2.s3": "快移速度", "c3.tag": "表面维护", "c3.title": "LCG 脉冲激光清洗机", "c3.desc": "无接触、无化学试剂去除锈迹、油漆、油污、涂层、镀层与氧化层——一体式机柜、8 种清洗模式，清洗幅面达 150×150 mm。", "c3.s3": "清洗幅面", "c4.tag": "焊接连接", "c4.title": "RF-W 手持激光焊接机", "c4.desc": "手持光纤激光焊接，配自动送丝机与焊接 / 切割 / 清洗三合一焊枪，热影响区小、变形低，适用 0.4–7 mm 金属薄板。", "c4.s3": "送丝系统", "c5.tag": "追溯标识", "c5.title": "便携式激光喷码控制系统", "c5.desc": "兼容光纤、CO₂ 与端泵激光器的激光喷码控制系统——可标刻文本、图形、条码与二维码，支持红光预览与产线数据通讯。", "c5.s1": "适配激光器", "c5.s2": "功率控制", "c5.s3": "标刻内容", "c5.s4": "通讯接口", "spec.laserPower": "激光功率", "spec.wavelength": "激光波长", "spec.powerSupply": "供电电源", "spec.positioning": "定位精度", "btn.viewSpecs": "查看参数", "btn.getQuote": "获取报价", "oem.eyebrow": "定制工程", "oem.h3": "需要定制配置？", "oem.p": "面向经销商、系统集成商与工业工厂按规格定制——从单台设备到整柜批量订单。", "oem.li1": "定制激光功率、光学配置与加工幅面", "oem.li2": "贴牌生产与界面本地化", "oem.li3": "发货前预验收与到厂终验收支持", "oem.li4": "上门安装调试与操作培训", "oem.cta": "联系工程师", "sol.num": "02 / 应用场景", "sol.h2": "瑞丰激光的应用领域", "sol.desc": "从带电线路运维到高节拍生产线，设备始终围绕实际工况设计。", "sol.1": "<div class=\"idx\">01</div><h3>电力电网与铁路</h3><p>带电线路植被及异物非接触清除，无需停电、不损伤导线。</p><a href=\"#rfq\" data-quote=\"Laser Obstacle Clearer\">立即咨询 →</a>", "sol.2": "<div class=\"idx\">02</div><h3>钣金加工制造</h3><p>碳钢、铝板及合金板材高精度无毛刺切割，适用于机械与机箱柜体。</p><a href=\"#rfq\" data-quote=\"Fiber Laser Cutting Machine\">立即咨询 →</a>", "sol.3": "<div class=\"idx\">03</div><h3>表面修复与除锈</h3><p>无化学试剂去除锈蚀、油漆、油污与涂层，适用航空、轨交、船舶与模具。</p><a href=\"#rfq\" data-quote=\"LCG Pulsed Laser Cleaner\">立即咨询 →</a>", "sol.4": "<div class=\"idx\">04</div><h3>厨具与金属制品</h3><p>不锈钢、镀锌板与铝板低变形焊接，适用于柜体、护栏与机箱外壳。</p><a href=\"#rfq\" data-quote=\"RF-W Handheld Laser Welder\">立即咨询 →</a>", "sol.5": "<div class=\"idx\">05</div><h3>喷码与质量追溯</h3><p>永久标刻序列号、条码与二维码，支持串口/网口接入产线外部数据。</p><a href=\"#rfq\" data-quote=\"Portable Laser Coding System\">立即咨询 →</a>", "fac.badge": "山东瑞丰激光 · 中国曲阜", "fac.eyebrow": "03 / 为什么选择瑞丰", "fac.h2": "精心制造、严格测试、长期服务。", "fac.w1h": "高温热处理床身，长期精度稳定", "fac.w1p": "600℃ 高温去应力退火、12 米龙门铣削与 24 小时炉内缓冷，确保 RF-T 床身尺寸长期稳定。", "fac.w2h": "成熟可靠的全球核心配置", "fac.w2p": "RECI / MAX 光纤激光器、Raytools 自动聚焦切割头、Friendess X3 控制系统、伟创伺服、HIWIN P 级导轨与汉立冷水机。", "fac.w3h": "发货前预验收 + 到厂终验收", "fac.w3p": "发货前可现场见证试切样件并审核性能测试报告；设备安装调试后，在贵厂签署终验收。", "fac.w4h": "操作培训与技术服务", "fac.w4p": "为 2–4 名操作人员提供独立操作与日常维护培训，并支持电话/视频远程诊断及必要时的上门服务。", "fac.s1": "板材切割厚度", "fac.s3": "LOR 防护等级", "cmp.num": "04 / 型号速览", "cmp.h2": "全系型号一览", "cmp.desc": "以下为标准配置；功率、加工幅面与自动化方案可按需求定制。", "cmp.th1": "产品线", "cmp.th2": "系列型号", "cmp.th3": "功率范围", "cmp.th4": "主要工艺", "cmp.th5": "冷却方式", "cmp.th6": "典型行业", "cmp.r1": "<td>LOR 激光清障仪</td><td>LOR500 – LOR2000</td><td>500W – 2000W 连续</td><td>非接触清除异物，300–350 m</td><td>风冷 / 水冷</td><td>电力运维、铁路</td>", "cmp.r2": "<td>RF-T 光纤激光切割机</td><td>RF-3015T / 4020T / 6020T</td><td>1000W – 12000W</td><td>0.5–35 mm 板材 &amp; Ø20–150 mm 管材</td><td>工业冷水机</td><td>钣金、机械制造、汽车</td>", "cmp.r3": "<td>LCG 脉冲激光清洗机</td><td>LCG300 / LCG500 / LCG1000</td><td>300W / 500W / 1000W</td><td>除锈、脱漆、除油、除涂层与氧化层</td><td>一体式水冷</td><td>航空、轨交、船舶、模具</td>", "cmp.r4": "<td>RF-W 手持激光焊接机</td><td>RF-W1000 – W3000</td><td>1000W – 3000W</td><td>0.4–7 mm 金属薄板焊接</td><td>内置冷水机</td><td>厨具、钣金、门窗</td>", "cmp.r5": "<td>便携式激光喷码控制系统</td><td>喷码控制平台</td><td>软件 0–100% 可调</td><td>文本 / 图形 / 条码 / 二维码</td><td>取决于所选激光器</td><td>追溯、包装、产线标识</td>", "cmp.note": "所有参数以报价单中最终确认的配置为准。", "faq.num": "05 / 技术支持", "faq.h2": "常见问题", "faq.contact": "需要工程师直接解答？发送邮件至 <strong style=\"color:var(--text);font-weight:500;\">741083759@qq.com</strong>，添加微信 <strong style=\"color:var(--text);font-weight:500;\">RF13395373949</strong> 或 WhatsApp <strong style=\"color:var(--text);font-weight:500;\">lijunliu351</strong>，也可填写下方询盘表单。", "faq.q1": "LOR 激光清障仪该如何选择功率？<span class=\"plus\">+</span>", "faq.a1": "LOR500 适合塑料袋、风筝线等常规异物；LOR1000–LOR1500 为通用型，适合树枝与较厚塑料薄膜；LOR2000 可清除粗大树枝与广告横幅。有效作业距离 300–350 米。", "faq.q2": "RF-T 激光切割机对现场条件有什么要求？<span class=\"plus\">+</span>", "faq.a2": "380V / 50Hz 电源，容量 ≥50 kVA；接地电阻稳定低于 3Ω；氧气与氮气纯度 99.99%；环境温度 5–30℃，湿度低于 70%；需构筑不沉降地基。", "faq.q3": "设备验收与操作培训如何安排？<span class=\"plus\">+</span>", "faq.a3": "发货前买方可参加预验收，现场见证试切样件并审核性能测试报告与合格证；设备到厂安装调试后签署终验收。我们为 2–4 名操作人员提供培训，使其能够独立操作与维护设备。", "faq.q4": "售后支持包含哪些内容？<span class=\"plus\">+</span>", "faq.a4": "每台设备均建立独立用户档案。出现故障时，技术人员通过电话与视频指导排查与维修；若远程无法解决，将安排工程师上门检修。", "faq.q5": "LOR 激光清障仪有哪些安全保护？<span class=\"plus\">+</span>", "faq.a5": "LOR 系列为 4 类激光系统，具备过温、过流保护、抗干扰设计、误触发锁定与急停功能；支持 ≥500 米无线遥控或远程控制，设计参考 DL/T 1990 与 GB 7247.1 标准。", "rfq.num": "06 / 索取报价", "rfq.h2": "告诉我们您的工况，<br>我们为您匹配合适机型。", "rfq.desc": "提供材料、厚度、产能或工作环境，工程师将在 24 小时内回复配置方案与 FOB / CIF 报价。", "rfq.l1": "销售邮箱", "rfq.l2": "WhatsApp / 电话", "rfq.l3": "微信", "rfq.l4": "WhatsApp 账号", "rfq.l5": "响应时间", "rfq.l5v": "24 小时内（周一至周六）", "rfq.copy": "复制账号", "rfq.formh3": "获取工厂报价", "rfq.formp": "标 * 为必填项。您的信息仅用于准备报价，不会用于其他用途。", "rfq.name": "姓名 <i>*</i>", "rfq.company": "公司名称", "rfq.email": "商务邮箱 <i>*</i>", "rfq.phone": "WhatsApp / 电话", "rfq.country": "国家 / 地区 <i>*</i>", "rfq.machine": "意向设备 <i>*</i>", "rfq.details": "应用详情", "rfq.submit": "发送询盘", "rfq.note": "询盘将直达销售邮箱，我们会在 24 小时内回复。", "ft.desc": "山东瑞丰激光科技有限公司——RF 系列光纤激光切割机、LOR 系列激光清障仪及工业激光加工系统专业制造商。", "ft.h1": "产品中心", "ft.p1": "激光清障仪", "ft.p2": "光纤激光切割机", "ft.p3": "激光清洗机", "ft.p4": "激光焊接机", "ft.p5": "激光喷码系统", "ft.h2": "技术支持", "ft.s1": "安装与培训", "ft.s2": "质保政策", "ft.s3": "备品备件", "ft.s4": "技术资料下载", "ft.s5": "联系工程团队", "ft.h3": "联系我们", "ft.addr": "中国山东省曲阜市春秋东路", "ft.copy": "© 2026 瑞丰激光系统 版权所有。", "ft.legal": "隐私政策 · 使用条款 · 激光安全须知", "modal.series": "技术参数", "modal.quote": "索取报价", "modal.catalog": "下载资料", "wa.float": "WhatsApp 联系我们", "ph.name": "您的姓名", "ph.company": "公司名称", "ph.email": "name@company.com", "ph.phone": "+1 555 000 0000", "ph.country": "目的国家 / 地区", "ph.select": "请选择产品系列", "ph.message": "材料类型与厚度、所需功率、产能、目标市场或其他特殊要求……", "v.ip65": "IP65 · ≤35 kg 便携", "v.zoom": "5–40× 变焦 + 1080P", "v.cleanw": "最大 150 × 150 mm", "v.feeder": "自动送丝 · 0.8 – 2.0 mm", "v.laserSup": "光纤 / CO₂ / 端泵", "v.pwm": "软件 0–100% PWM", "v.mark": "文本 / 条码 / 二维码", "v.comm": "串口 + 网口", "ft.wa": "电话 / WhatsApp：+86 133 9537 3949", "ft.wx": "微信：RF13395373949", "ft.waid": "WhatsApp 账号：lijunliu351", "js.demo": "演示提示：请在此接入 PDF 产品资料下载链接", "js.selected": "已选择：", "js.copied": "已复制：", "js.contactId": "联系账号：", "js.sending": "正在提交询盘...", "js.submitting": "正在将您的需求提交给工程团队...", "js.sent": "询盘已发送——工程师将在 24 小时内回复。", "js.received": "已收到询盘。如需加急，请通过 WhatsApp 联系：", "js.note503": "请将询盘发送至 ", "js.note503b": " 或 WhatsApp ", "js.note503c": "（WhatsApp 账号：", "js.note503d": "，微信：", "js.note503e": "）。", "js.toast503": "自动发信正在配置中，请使用下方直连方式。", "js.noteFail": "自动发送暂不可用，请发送邮件至 ", "js.noteFailB": " 或通过 WhatsApp ", "js.toastFail": "无法自动发送，请使用下方邮件链接。", "js.mailSubject": "询盘 | ", "js.ariaMenu": "打开菜单", "js.ariaClose": "关闭菜单", "js.ariaModal": "设备技术参数", "js.ariaWa": "通过 WhatsApp 咨询", "js.metaTitle": "瑞丰激光 — 光纤激光切割机、激光清障仪、激光清洗机、激光焊接机与激光打标机", "js.metaDesc": "山东瑞丰激光科技有限公司生产 RF 系列光纤激光切割机（1000W–12000W）、LOR 系列激光清障仪（500W–2000W）及工业激光清洗、焊接与打标系统，面向全球工厂直供报价。", "js.ogTitle": "瑞丰激光 — 工业激光系统，工厂直供", "js.ogDesc": "RF 系列光纤激光切割机与 LOR 系列激光清障仪，由山东瑞丰激光科技有限公司研发制造。"}
+    };
+    let currentLang = 'en';
+
+    function detectLang() {
+      const q = new URLSearchParams(location.search).get('lang');
+      if (q) return q.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+      try {
+        const saved = localStorage.getItem('rf_lang');
+        if (saved) return saved === 'zh' ? 'zh' : 'en';
+      } catch {}
+      return (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+    }
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || (I18N.en[key]) || key;
+    }
+
+    function applyLang(lang, persist) {
+      currentLang = lang === 'zh' ? 'zh' : 'en';
+      document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+      document.body.classList.toggle('lang-zh', currentLang === 'zh');
+      const dict = I18N[currentLang];
+      $$('[data-i18n]').forEach(el => { const v = dict[el.dataset.i18n]; if (v !== undefined) el.textContent = v; });
+      $$('[data-i18n-html]').forEach(el => { const v = dict[el.dataset.i18nHtml]; if (v !== undefined) el.innerHTML = v; });
+      $$('[data-i18n-ph]').forEach(el => { const v = dict[el.dataset.i18nPh]; if (v !== undefined) el.placeholder = v; });
+      $$('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
+      document.title = t('js.metaTitle');
+      const setMeta = (sel, attr, key) => { const m = $(sel); if (m) m.setAttribute(attr, t(key)); };
+      setMeta('meta[name="description"]', 'content', 'js.metaDesc');
+      setMeta('meta[property="og:title"]', 'content', 'js.ogTitle');
+      setMeta('meta[property="og:description"]', 'content', 'js.ogDesc');
+      $$('#rfqMachine option').forEach(opt => { if (opt.value) opt.textContent = currentLang === 'zh' ? (machineLabel[opt.value] || opt.dataset.en) : opt.dataset.en; });
+      $('#menuToggle').setAttribute('aria-label', t('js.ariaMenu'));
+      $('#menuClose').setAttribute('aria-label', t('js.ariaClose'));
+      $('#specModal').setAttribute('aria-label', t('js.ariaModal'));
+      if (currentSpecKey) openSpecs(currentSpecKey, true);
+      if (persist !== false) { try { localStorage.setItem('rf_lang', currentLang); } catch {} }
+    }
+
+    $$('.lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+
+
+    const machineLabel = {
+      'Laser Obstacle Clearer': 'LOR 激光清障仪',
+      'Fiber Laser Cutting Machine': 'RF-T 光纤激光切割机',
+      'LCG Pulsed Laser Cleaner': 'LCG 脉冲激光清洗机',
+      'RF-W Handheld Laser Welder': 'RF-W 手持激光焊接机',
+      'Portable Laser Coding System': '便携式激光喷码控制系统',
+      'Custom Laser Solution': '定制激光方案'
+    };
+    $$('#rfqMachine option').forEach(opt => { opt.dataset.en = opt.textContent; });
 
     function toast(msg) {
       const t = $('#toast');
@@ -857,11 +1046,11 @@
     }));
 
     /* Spec modal */
-    function openSpecs(key) {
-      const p = PRODUCT_SPECS[key];
+    function openSpecs(key, keepOpen) {
+      const p = (currentLang === 'zh' ? PRODUCT_SPECS_ZH : PRODUCT_SPECS)[key] || PRODUCT_SPECS[key];
       if (!p) return;
       currentSpecKey = key;
-      closeAll();
+      if (!keepOpen) closeAll();
       $('#modalSeries').textContent = p.series;
       $('#modalTitle').textContent = p.title;
       $('#modalDesc').textContent = p.desc;
@@ -874,7 +1063,7 @@
     $$('[data-specs]').forEach(b => b.addEventListener('click', () => openSpecs(b.dataset.specs)));
     $('#modalClose').addEventListener('click', closeAll);
     $('#overlay').addEventListener('click', closeAll);
-    $('#modalCatalog').addEventListener('click', () => toast('Demo: attach your PDF datasheet download link here'));
+    $('#modalCatalog').addEventListener('click', () => toast(t('js.demo')));
     $('#modalQuote').addEventListener('click', () => {
       const p = PRODUCT_SPECS[currentSpecKey];
       closeAll();
@@ -886,7 +1075,7 @@
       if (machine) $('#rfqMachine').value = machine;
       closeAll();
       $('#rfq').scrollIntoView({ behavior: 'smooth' });
-      if (machine) toast('Selected: ' + machine);
+      if (machine) toast(t('js.selected') + (currentLang === 'zh' ? (machineLabel[machine] || machine) : machine));
     }
     $$('[data-quote]').forEach(el => el.addEventListener('click', (e) => {
       e.preventDefault();
@@ -916,8 +1105,8 @@
           ta.value = id; ta.style.position = 'fixed'; ta.style.opacity = '0';
           document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
         }
-        toast('Copied: ' + id);
-      } catch { toast('Contact ID: ' + id); }
+        toast(t('js.copied') + id);
+      } catch { toast(t('js.contactId') + id); }
     }));
 
     /* RFQ form — live lead delivery to sales inbox / CRM webhook */
@@ -942,8 +1131,8 @@
       const payload = Object.assign({ _honey: form._honey.value }, data);
 
       btn.disabled = true;
-      btn.textContent = 'Sending Inquiry...';
-      note.textContent = 'Submitting your request to our engineering team...';
+      btn.textContent = t('js.sending');
+      note.textContent = t('js.submitting');
       try {
         if (!SITE_CONFIG.rfqEndpoint) throw new Error('static site');
         const res = await fetch(SITE_CONFIG.rfqEndpoint, {
@@ -955,27 +1144,28 @@
         if (!res.ok || body.ok === false) {
           if (res.status === 503) {
             const fallback = body.fallbackEmail || SITE_CONFIG.email;
-            const mailSubject = encodeURIComponent('RFQ | ' + data.Interested_Machine + ' | ' + data.Name);
+            const mailSubject = encodeURIComponent(t('js.mailSubject') + data.Interested_Machine + ' | ' + data.Name);
             const mailBody = encodeURIComponent(Object.entries(data).map(([k, v]) => k + ': ' + v).join('\n'));
-            note.innerHTML = 'Please send your inquiry to <a href="mailto:' + fallback + '?subject=' + mailSubject + '&body=' + mailBody + '" style="color:var(--blue);text-decoration:underline">' + fallback + '</a> or WhatsApp ' + SITE_CONFIG.phone + ' (WhatsApp: ' + SITE_CONFIG.whatsappId + ', WeChat: ' + SITE_CONFIG.wechat + ').';
-            toast('Email delivery is being configured — please use the direct link below.');
+            note.innerHTML = t('js.note503') + '<a href="mailto:' + fallback + '?subject=' + mailSubject + '&body=' + mailBody + '" style="color:var(--blue);text-decoration:underline">' + fallback + '</a>' + t('js.note503b') + SITE_CONFIG.phone + t('js.note503c') + SITE_CONFIG.whatsappId + t('js.note503d') + SITE_CONFIG.wechat + t('js.note503e');
+            toast(t('js.toast503'));
             return;
           }
           throw new Error(body.error || 'HTTP ' + res.status);
         }
-        toast('RFQ sent — our engineers will reply within 24 hours.');
-        note.textContent = 'Inquiry received. For urgent requests, WhatsApp us at ' + SITE_CONFIG.phone + '.';
+        toast(t('js.sent'));
+        note.textContent = t('js.received') + SITE_CONFIG.phone + (currentLang === 'zh' ? '。' : '.');
         form.reset();
       } catch (err) {
-        const mailSubject = encodeURIComponent('RFQ | ' + data.Interested_Machine + ' | ' + data.Name);
+        const mailSubject = encodeURIComponent(t('js.mailSubject') + data.Interested_Machine + ' | ' + data.Name);
         const mailBody = encodeURIComponent(Object.entries(data).map(([k, v]) => k + ': ' + v).join('\n'));
-        note.innerHTML = 'Direct delivery is temporarily unavailable. Please email <a href="mailto:' + SITE_CONFIG.email + '?subject=' + mailSubject + '&body=' + mailBody + '" style="color:var(--blue);text-decoration:underline">' + SITE_CONFIG.email + '</a> or WhatsApp ' + SITE_CONFIG.phone + ' (WhatsApp: ' + SITE_CONFIG.whatsappId + ', WeChat: ' + SITE_CONFIG.wechat + ').';
-        toast('Could not send automatically — please use the email link below.');
+        note.innerHTML = t('js.noteFail') + '<a href="mailto:' + SITE_CONFIG.email + '?subject=' + mailSubject + '&body=' + mailBody + '" style="color:var(--blue);text-decoration:underline">' + SITE_CONFIG.email + '</a>' + t('js.noteFailB') + SITE_CONFIG.phone + t('js.note503c') + SITE_CONFIG.whatsappId + t('js.note503d') + SITE_CONFIG.wechat + t('js.note503e');
+        toast(t('js.toastFail'));
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Send RFQ Inquiry';
+        btn.textContent = t('rfq.submit');
       }
     });
+    applyLang(detectLang(), false);
   </script>
 </body>
 </html>
